@@ -51,10 +51,13 @@ section[id] { scroll-margin-top: 2.5rem; }
 .section-nav a:hover, .section-nav [aria-current="location"] { color: var(--deep); background: #efe4f8; }
 .section-nav [aria-current="location"]::before { background: var(--purple); }
 
-@media (min-width: 1180px) {
-  .section-nav { position: fixed; z-index: 1; top: 50%; right: max(12px, calc((100vw - 1580px) / 2)); transform: translateY(-50%); flex-direction: column; gap: .25rem; margin: 0; padding: .35rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--paper); box-shadow: 0 4px 18px #341a5c0d; }
+@media (min-width: 820px) {
+  .section-nav { position: fixed; z-index: 1; top: 50%; right: max(8px, calc((100vw - 1580px) / 2)); transform: translateY(-50%); flex-direction: column; gap: .25rem; margin: 0; padding: .35rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--paper); box-shadow: 0 4px 18px #341a5c0d; }
 }
-@media (min-width: 1180px) and (max-width: 1379px) {
+@media (min-width: 820px) and (max-width: 1179px) {
+  .wrap { width: min(var(--wrap), calc(100% - 6rem)); }
+}
+@media (min-width: 820px) and (max-width: 1379px) {
   .section-nav a { justify-content: center; width: 26px; min-height: 32px; padding: .3rem; }
   .section-nav a span { position: absolute; right: calc(100% + .4rem); padding: .36rem .55rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--paper); white-space: nowrap; opacity: 0; pointer-events: none; }
   .section-nav a:hover span, .section-nav a:focus-visible span { opacity: 1; }
