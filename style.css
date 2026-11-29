@@ -82,10 +82,11 @@ h1 em { color: var(--purple); font-weight: inherit; }
 .secondary { color: var(--deep); border-color: #d9cae8; background: #ffffffb5; }
 .secondary:hover { background: white; border-color: #9f7abc; }
 .hero-figure { margin-top: 2.28rem; }
-.hero-figure img {
-  width: 100%; border: 5px solid white; border-radius: 24px;
-  box-shadow: 0 13px 37px #341a5c16; background: #e3d4ef;
+.hero-image-frame {
+  padding: .7rem; border-radius: 20px;
+  box-shadow: 0 13px 37px #341a5c16; background: white;
 }
+.hero-image-frame img { width: 100%; }
 figcaption { margin-top: .65rem; color: var(--muted); font-size: .9rem; text-align: center; }
 
 .section { padding-block: 4.45rem; }
@@ -98,7 +99,7 @@ h2 { font-size: clamp(2.35rem, 5vw, 4.1rem); }
 .dataset-tabs { display: flex; gap: .4rem; margin-bottom: .75rem; padding: .28rem; border-radius: 11px; background: #f4eff8; }
 .dataset-tabs button { flex: 1; padding: .54rem .4rem; border: 1px solid transparent; border-radius: 8px; color: #584968; background: transparent; font-size: .92rem; font-weight: 690; cursor: pointer; }
 .dataset-tabs [aria-selected="true"] { color: var(--deep); background: white; border-color: #e4d8ee; box-shadow: 0 1px 3px #3c23570d; }
-.sample-card img { width: 100%; aspect-ratio: 1; border-radius: 11px; }
+.sample-card img { width: 100%; }
 .sample-card figcaption { margin: .63rem 0 .25rem; }
 .benchmark { padding: clamp(1.1rem, 3vw, 2rem); }
 h3 { font-size: 1.25rem; letter-spacing: -.022em; }
@@ -153,7 +154,7 @@ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
   .subtitle { padding-inline: .25rem; }
   .title-break { display: none; }
   .hero-figure { margin-top: 1.6rem; }
-  .hero-figure img { border-width: 3px; border-radius: 12px; }
+  .hero-image-frame { padding: .42rem; border-radius: 12px; }
   .resource-list, .routing { grid-template-columns: 1fr; }
   .site-footer { flex-direction: column; gap: .25rem; }
 }
