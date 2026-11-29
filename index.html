@@ -6,8 +6,8 @@
   <meta name="description" content="Mixture-of-Hierarchical Experts, a timestep-adaptive Mamba backbone for vision diffusion. NeurIPS 2026 poster.">
   <meta name="theme-color" content="#faf8ff">
   <title>MoH · Mixture-of-Hierarchical Experts</title>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="page.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="page.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +56,7 @@
       </div>
       <div class="results-layout">
         <div class="sample-card">
-          <div class="dataset-tabs" role="tablist" aria-label="Generation dataset">
+          <div class="tabs" role="tablist" aria-label="Generation dataset">
             <button type="button" role="tab" id="tab-celeba" aria-controls="gallery-celeba" aria-selected="true">CelebA-HQ</button>
             <button type="button" role="tab" id="tab-coco" aria-controls="gallery-coco" aria-selected="false" tabindex="-1">MS-COCO</button>
           </div>
@@ -93,18 +93,41 @@
           <h2 id="method-title">Routing across scales</h2>
           <p>MoH runs Mamba scans at multiple spatial resolutions. A shared controller adapts three choices to the current denoising timestep.</p>
         </div>
-        <figure class="architecture">
-          <img src="assets/moh-architecture.svg" width="396" height="227" alt="MoH architecture. The input passes through hierarchical encoders with stage, compression, and depth routing before multi-scale prediction." loading="lazy">
-        </figure>
-        <dl class="routing">
-          <div><dt>Stage selection</dt><dd>Chooses which feature resolutions are active.</dd></div>
-          <div><dt>Mixing and compression</dt><dd>Chooses the local spatial processing before downsampling.</dd></div>
-          <div><dt>Encoder depth</dt><dd>Chooses how many Mamba blocks to run at each active stage.</dd></div>
-        </dl>
-        <div class="controller" id="integrated-routing-controller">
-          <h3>Integrated Routing Controller</h3>
+        <div class="tabs method-tabs" role="tablist" aria-label="Method figures">
+          <button type="button" role="tab" id="tab-architecture" aria-controls="overall-architecture" aria-selected="true">Overall Architecture of MoH</button>
+          <button type="button" role="tab" id="tab-controller" aria-controls="integrated-routing-controller" aria-selected="false" tabindex="-1">Integrated Routing Controller</button>
+          <button type="button" role="tab" id="tab-behavior" aria-controls="routing-behavior" aria-selected="false" tabindex="-1">Routing Behavior</button>
+        </div>
+        <div id="overall-architecture" role="tabpanel" aria-labelledby="tab-architecture" tabindex="0">
           <figure class="architecture">
-            <img src="assets/moh-integrated-routing-controller.svg" width="396" height="227" alt="Shared conditioning and a routing prior coordinate global stage selection with the CMR and EDR choices for each selected stage." loading="lazy">
+            <img src="assets/moh-architecture.svg" width="396" height="227" alt="MoH architecture. The input passes through hierarchical encoders with stage, compression, and depth routing before multi-scale prediction." loading="lazy">
+          </figure>
+          <dl class="routing">
+            <div><dt>Stage selection</dt><dd>Chooses which feature resolutions are active.</dd></div>
+            <div><dt>Mixing and compression</dt><dd>Chooses the local spatial processing before downsampling.</dd></div>
+            <div><dt>Encoder depth</dt><dd>Chooses how many Mamba blocks to run at each active stage.</dd></div>
+          </dl>
+        </div>
+        <figure class="architecture" id="integrated-routing-controller" role="tabpanel" aria-labelledby="tab-controller" tabindex="0" hidden>
+          <img src="assets/moh-integrated-routing-controller.svg" width="396" height="227" alt="Shared conditioning and a routing prior coordinate global stage selection with the CMR and EDR choices for each selected stage." loading="lazy">
+        </figure>
+        <div class="architecture" id="routing-behavior" role="tabpanel" aria-labelledby="tab-behavior" hidden>
+          <div class="tabs behavior-tabs" role="tablist" aria-label="Routing behavior plots">
+            <button type="button" role="tab" id="tab-cmr" aria-controls="routing-cmr" aria-selected="true">CMR</button>
+            <button type="button" role="tab" id="tab-edr" aria-controls="routing-edr" aria-selected="false" tabindex="-1">EDR</button>
+            <button type="button" role="tab" id="tab-ssr" aria-controls="routing-ssr" aria-selected="false" tabindex="-1">SSR</button>
+          </div>
+          <figure class="behavior-plot" id="routing-cmr" role="tabpanel" aria-labelledby="tab-cmr" tabindex="0">
+            <img src="assets/moh-routing-cmr.svg" width="740" height="452" alt="Selected ratios for weak, base, and strong CMR options plotted against timestep." loading="lazy">
+            <figcaption>CMR at stage 2 (16 × 16 resolution)</figcaption>
+          </figure>
+          <figure class="behavior-plot" id="routing-edr" role="tabpanel" aria-labelledby="tab-edr" tabindex="0" hidden>
+            <img src="assets/moh-routing-edr.svg" width="740" height="452" alt="Selected ratios for shallow, base, and deep encoder depths plotted against timestep." loading="lazy">
+            <figcaption>EDR at stage 2 (16 × 16 resolution)</figcaption>
+          </figure>
+          <figure class="behavior-plot" id="routing-ssr" role="tabpanel" aria-labelledby="tab-ssr" tabindex="0" hidden>
+            <img src="assets/moh-routing-ssr.svg" width="740" height="452" alt="Selected ratios for the 8, 16, and 32 spatial resolutions plotted against timestep." loading="lazy">
+            <figcaption>SSR across timesteps</figcaption>
           </figure>
         </div>
       </div>

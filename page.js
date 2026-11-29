@@ -1,4 +1,3 @@
-const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 const sectionLinks = Array.from(document.querySelectorAll('.section-nav a'));
 const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
 
@@ -17,7 +16,7 @@ window.addEventListener('scroll', updateSectionNavigation, { passive: true });
 window.addEventListener('resize', updateSectionNavigation);
 updateSectionNavigation();
 
-function selectDataset(selectedTab) {
+function selectTab(tabs, selectedTab) {
   for (const tab of tabs) {
     const isSelected = tab === selectedTab;
     tab.setAttribute('aria-selected', String(isSelected));
@@ -26,21 +25,37 @@ function selectDataset(selectedTab) {
   }
 }
 
-for (const tab of tabs) {
-  tab.addEventListener('click', () => selectDataset(tab));
-  tab.addEventListener('keydown', (event) => {
-    const index = tabs.indexOf(tab);
-    const nextIndices = {
-      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    };
-    const next = tabs[nextIndices[event.key]];
-    if (!next) return;
-    event.preventDefault();
-    selectDataset(next);
-    next.focus();
-  });
+for (const tabList of document.querySelectorAll('[role="tablist"]')) {
+  const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => selectTab(tabs, tab));
+    tab.addEventListener('keydown', (event) => {
+      const index = tabs.indexOf(tab);
+      const nextIndices = {
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      const next = tabs[nextIndices[event.key]];
+      if (!next) return;
+      event.preventDefault();
+      selectTab(tabs, next);
+      next.focus();
+    });
+  }
 }
 
+const methodTabList = document.querySelector('.method-tabs');
+const methodTabs = Array.from(methodTabList.querySelectorAll('[role="tab"]'));
+
+function showLinkedMethodFigure() {
+  const panelId = window.location.hash.slice(1);
+  const linkedTab = methodTabs.find(tab => tab.getAttribute('aria-controls') === panelId);
+  if (!linkedTab) return;
+  selectTab(methodTabs, linkedTab);
+  methodTabList.scrollIntoView({ block: 'start' });
+}
+
+window.addEventListener('hashchange', showLinkedMethodFigure);
+showLinkedMethodFigure();
