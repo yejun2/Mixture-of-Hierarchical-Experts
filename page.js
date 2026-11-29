@@ -44,22 +44,3 @@ for (const tab of tabs) {
   });
 }
 
-const citation = document.getElementById('citation');
-const copyButton = document.getElementById('copy-citation');
-const copyStatus = document.getElementById('copy-status');
-
-copyButton.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(citation.textContent);
-    copyButton.textContent = 'Copied';
-    copyStatus.textContent = 'BibTeX copied to the clipboard.';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(citation);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    copyButton.textContent = 'BibTeX selected';
-    copyStatus.textContent = 'BibTeX selected. Press your copy shortcut to copy it.';
-  }
-});

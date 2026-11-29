@@ -36,14 +36,6 @@ section[id] { scroll-margin-top: 2.5rem; }
   transform: translateY(-180%);
 }
 .skip:focus { transform: none; }
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 .section-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .35rem; margin-top: 1.25rem; }
 .section-nav a { display: flex; align-items: center; gap: .5rem; min-height: 36px; padding: .45rem .65rem; border-radius: .55rem; color: var(--muted); font-size: .875rem; font-weight: 650; line-height: 1.2; text-decoration: none; }
@@ -129,14 +121,7 @@ tbody th { font-weight: 640; }
 dt { font-weight: 740; }
 dd { margin: .3rem 0 0; color: var(--muted); }
 
-.bibtex { overflow: hidden; margin-top: 1.1rem; border: 1px solid #e5dbeb; border-radius: 13px; background: #f6f1fa; }
-.bibtex-header { padding: .8rem 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: .9rem; border-bottom: 1px solid #e4d9eb; }
-.bibtex-header h3 { font-size: 1rem; }
-.bibtex-note { margin: .8rem 1.15rem 0; color: var(--muted); font-size: .875rem; }
-#copy-citation { border: 1px solid #d4bddf; border-radius: 8px; min-height: 38px; padding: .35rem .7rem; color: var(--deep); background: white; cursor: pointer; font-size: .875rem; font-weight: 680; }
-#copy-citation:hover { border-color: var(--deep); }
-pre { margin: 0; overflow: auto; padding: 1rem 1.15rem 1.15rem; font-size: .88rem; line-height: 1.55; }
-code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+.citation-note { padding-block: 1.65rem 2.15rem; color: var(--muted); font-size: .9rem; text-align: center; }
 
 @media (max-width: 780px) {
   .wrap { width: min(var(--wrap), calc(100% - 2rem)); }
