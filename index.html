@@ -6,7 +6,7 @@
   <meta name="description" content="Mixture-of-Hierarchical Experts, a timestep-adaptive Mamba backbone for vision diffusion. NeurIPS 2026 poster.">
   <meta name="theme-color" content="#faf8ff">
   <title>MoH · Mixture-of-Hierarchical Experts</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script src="page.js?v=4" defer></script>
 </head>
 <body>
@@ -108,23 +108,50 @@
             <div><dt>Encoder depth</dt><dd>Chooses how many Mamba blocks to run at each active stage.</dd></div>
           </dl>
         </div>
-        <figure class="architecture" id="integrated-routing-controller" role="tabpanel" aria-labelledby="tab-controller" tabindex="0" hidden>
-          <img src="assets/moh-integrated-routing-controller.svg" width="396" height="227" alt="Shared conditioning and a routing prior coordinate global stage selection with the CMR and EDR choices for each selected stage." loading="lazy">
-        </figure>
+        <div id="integrated-routing-controller" role="tabpanel" aria-labelledby="tab-controller" tabindex="0" hidden>
+          <figure class="architecture">
+            <img src="assets/moh-integrated-routing-controller.svg" width="396" height="227" alt="Shared conditioning and a routing prior coordinate global stage selection with the CMR and EDR choices for each selected stage." loading="lazy">
+          </figure>
+          <dl class="routing">
+            <div><dt>Shared conditioning</dt><dd>Encodes the denoising timestep and conditioning signal and summarizes the input features at each stage.</dd></div>
+            <div><dt>Global scale prior</dt><dd>Predicts a shared routing prior to coordinate SSR, CMR, and EDR.</dd></div>
+            <div><dt>Routing decisions</dt><dd>SSR selects active stages, CMR chooses feature mixing before downsampling, and EDR sets Mamba depth.</dd></div>
+          </dl>
+        </div>
         <div class="architecture" id="routing-behavior" role="tabpanel" aria-labelledby="tab-behavior" hidden>
           <div class="tabs behavior-tabs" role="tablist" aria-label="Routing behavior plots">
             <button type="button" role="tab" id="tab-cmr" aria-controls="routing-cmr" aria-selected="true">CMR</button>
             <button type="button" role="tab" id="tab-edr" aria-controls="routing-edr" aria-selected="false" tabindex="-1">EDR</button>
             <button type="button" role="tab" id="tab-ssr" aria-controls="routing-ssr" aria-selected="false" tabindex="-1">SSR</button>
           </div>
-          <figure class="behavior-plot" id="routing-cmr" role="tabpanel" aria-labelledby="tab-cmr" tabindex="0">
-            <img src="assets/moh-routing-cmr.svg" width="740" height="452" alt="Selected ratios for weak, base, and strong CMR options plotted against timestep." loading="lazy">
-            <figcaption>CMR at stage 2 (16 × 16 resolution)</figcaption>
-          </figure>
-          <figure class="behavior-plot" id="routing-edr" role="tabpanel" aria-labelledby="tab-edr" tabindex="0" hidden>
-            <img src="assets/moh-routing-edr.svg" width="740" height="452" alt="Selected ratios for shallow, base, and deep encoder depths plotted against timestep." loading="lazy">
-            <figcaption>EDR at stage 2 (16 × 16 resolution)</figcaption>
-          </figure>
+          <div id="routing-cmr" role="tabpanel" aria-labelledby="tab-cmr">
+            <div class="tabs stage-tabs" role="tablist" aria-label="CMR stage">
+              <button type="button" role="tab" id="tab-cmr-stage-2" aria-controls="cmr-stage-2" aria-selected="true">Stage 2 <span>16 × 16</span></button>
+              <button type="button" role="tab" id="tab-cmr-stage-3" aria-controls="cmr-stage-3" aria-selected="false" tabindex="-1">Stage 3 <span>8 × 8</span></button>
+            </div>
+            <figure class="behavior-plot" id="cmr-stage-2" role="tabpanel" aria-labelledby="tab-cmr-stage-2" tabindex="0">
+              <img src="assets/moh-routing-cmr.svg" width="740" height="452" alt="Selected ratios for weak, base, and strong CMR options plotted against timestep at stage 2." loading="lazy">
+            </figure>
+            <figure class="behavior-plot" id="cmr-stage-3" role="tabpanel" aria-labelledby="tab-cmr-stage-3" tabindex="0" hidden>
+              <img src="assets/moh-routing-cmr-stage3.svg" width="753" height="465" alt="Selected ratios for weak, base, and strong CMR options plotted against timestep at stage 3." loading="lazy">
+            </figure>
+          </div>
+          <div id="routing-edr" role="tabpanel" aria-labelledby="tab-edr" hidden>
+            <div class="tabs stage-tabs" role="tablist" aria-label="EDR stage">
+              <button type="button" role="tab" id="tab-edr-stage-1" aria-controls="edr-stage-1" aria-selected="false" tabindex="-1">Stage 1 <span>32 × 32</span></button>
+              <button type="button" role="tab" id="tab-edr-stage-2" aria-controls="edr-stage-2" aria-selected="true">Stage 2 <span>16 × 16</span></button>
+              <button type="button" role="tab" id="tab-edr-stage-3" aria-controls="edr-stage-3" aria-selected="false" tabindex="-1">Stage 3 <span>8 × 8</span></button>
+            </div>
+            <figure class="behavior-plot" id="edr-stage-1" role="tabpanel" aria-labelledby="tab-edr-stage-1" tabindex="0" hidden>
+              <img src="assets/moh-routing-edr-stage1.svg" width="753" height="465" alt="Selected ratios for shallow, base, and deep encoder depths plotted against timestep at stage 1." loading="lazy">
+            </figure>
+            <figure class="behavior-plot" id="edr-stage-2" role="tabpanel" aria-labelledby="tab-edr-stage-2" tabindex="0">
+              <img src="assets/moh-routing-edr.svg" width="740" height="452" alt="Selected ratios for shallow, base, and deep encoder depths plotted against timestep at stage 2." loading="lazy">
+            </figure>
+            <figure class="behavior-plot" id="edr-stage-3" role="tabpanel" aria-labelledby="tab-edr-stage-3" tabindex="0" hidden>
+              <img src="assets/moh-routing-edr-stage3.svg" width="753" height="465" alt="Selected ratios for shallow, base, and deep encoder depths plotted against timestep at stage 3." loading="lazy">
+            </figure>
+          </div>
           <figure class="behavior-plot" id="routing-ssr" role="tabpanel" aria-labelledby="tab-ssr" tabindex="0" hidden>
             <img src="assets/moh-routing-ssr.svg" width="740" height="452" alt="Selected ratios for the 8, 16, and 32 spatial resolutions plotted against timestep." loading="lazy">
             <figcaption>SSR across timesteps</figcaption>

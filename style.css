@@ -119,6 +119,9 @@ tbody th { font-weight: 640; }
 .architecture { padding: clamp(.7rem, 2.1vw, 1.5rem); }
 .architecture img { width: min(100%, 908px); margin-inline: auto; }
 .behavior-tabs { width: min(100%, 22rem); margin-inline: auto; }
+.stage-tabs { width: min(100%, 28rem); margin-inline: auto; background: #faf7fd; border: 1px solid var(--line); }
+.stage-tabs button { min-width: 0; line-height: 1.25; }
+.stage-tabs span { display: block; margin-top: .15rem; color: var(--muted); font-size: .875rem; font-weight: 560; }
 .behavior-plot img { width: min(100%, 740px); }
 .routing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-top: 1.6rem; }
 .routing div { border-top: 2px solid #c3aeda; padding-top: .75rem; }
