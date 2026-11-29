@@ -6,7 +6,7 @@
   <meta name="description" content="Mixture-of-Hierarchical Experts, a timestep-adaptive Mamba backbone for vision diffusion. NeurIPS 2026 poster.">
   <meta name="theme-color" content="#faf8ff">
   <title>MoH · Mixture-of-Hierarchical Experts</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script src="page.js?v=3" defer></script>
 </head>
 <body>
@@ -101,10 +101,21 @@
           <div><dt>Mixing and compression</dt><dd>Chooses the local spatial processing before downsampling.</dd></div>
           <div><dt>Encoder depth</dt><dd>Chooses how many Mamba blocks to run at each active stage.</dd></div>
         </dl>
+        <div class="controller" id="integrated-routing-controller">
+          <h3>Integrated Routing Controller</h3>
+          <figure class="architecture">
+            <img src="assets/moh-integrated-routing-controller.svg" width="396" height="227" alt="Shared conditioning and a routing prior coordinate global stage selection with the CMR and EDR choices for each selected stage." loading="lazy">
+          </figure>
+        </div>
       </div>
     </section>
 
-    <p class="wrap citation-note" id="resources">The official NeurIPS BibTeX will be added once it is available.</p>
+    <section class="wrap citation-section" id="resources" aria-labelledby="bibtex-title">
+      <div class="bibtex">
+        <h2 id="bibtex-title">BibTeX</h2>
+        <p>The official NeurIPS BibTeX will be added once it is available.</p>
+      </div>
+    </section>
   </main>
 
 </body>
