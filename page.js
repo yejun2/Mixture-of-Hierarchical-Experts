@@ -1,4 +1,21 @@
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+const sectionLinks = Array.from(document.querySelectorAll('.section-nav a'));
+const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+
+function updateSectionNavigation() {
+  const readingLine = window.innerHeight * 0.4;
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const currentSection = atEnd ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= readingLine);
+
+  for (const link of sectionLinks) {
+    if (link.hash === `#${currentSection?.id}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('scroll', updateSectionNavigation, { passive: true });
+window.addEventListener('resize', updateSectionNavigation);
+updateSectionNavigation();
 
 function selectDataset(selectedTab) {
   for (const tab of tabs) {
