@@ -26,7 +26,7 @@ def main():
         actual = sum(parameter.numel() for parameter in model.parameters())
         assert actual == expected, (name, actual, expected)
         assert (channels, size) == (4, 32)
-        filename = "celebahq_120000_ema.pt" if name == "celebahq" else "coco_90000_ema.pt"
+        filename = "moh_celebahq_ema.pt" if name == "celebahq" else "moh_coco_ema.pt"
         checkpoint = read_checkpoint(ROOT / "checkpoints" / filename)
         model.load_state_dict(checkpoint["ema"], strict=True)
         del checkpoint

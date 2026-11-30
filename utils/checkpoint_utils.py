@@ -13,6 +13,8 @@ FORMAT = "moh_ema_v1"
 PUBLIC_SHA256 = {
     "celebahq_120000_ema.pt": "0c1d625b9267dbebdf3cb2fdc88f0f3f24354978dad7620480513b060e5bf717",
     "coco_90000_ema.pt": "27639fa796cc15c9157793670f84875ffd1e1ef4cf8c5fdec8879b1b8b20aabb",
+    "moh_celebahq_ema.pt": "0c1d625b9267dbebdf3cb2fdc88f0f3f24354978dad7620480513b060e5bf717",
+    "moh_coco_ema.pt": "27639fa796cc15c9157793670f84875ffd1e1ef4cf8c5fdec8879b1b8b20aabb",
 }
 MODEL_TARGET = "model_hierarchy_hybrid.HierarchicalMambaHybrid"
 

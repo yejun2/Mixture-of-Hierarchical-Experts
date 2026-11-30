@@ -36,7 +36,7 @@ It is a small fixed input for exactness and standalone timing only.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python scripts/cuda_opt/validate_bf16_inference.py \
-  --ckpt checkpoints/coco_90000_ema.pt \
+  --ckpt checkpoints/moh_coco_ema.pt \
   --caption-features /tmp/coco_captions.npy \
   --output-dir outputs/coco_graph_validation \
   --seeds 8 --timesteps 5 --sample-seeds 0,1,2,3 --trajectory-check \

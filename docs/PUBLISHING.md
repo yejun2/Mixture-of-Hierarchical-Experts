@@ -18,8 +18,8 @@ python scripts/check_security.py
 python scripts/check_security.py --staged
 ```
 
-Upload both `checkpoints/celebahq_120000_ema.pt` and
-`checkpoints/coco_90000_ema.pt` to a release or model host. Document their URLs
+Upload both `checkpoints/moh_celebahq_ema.pt` and
+`checkpoints/moh_coco_ema.pt` to a release or model host. Document their URLs
 and SHA256 values in the root README and checkpoint README. Manifests must
 accompany the exact binaries. Do not upload the original COCO training
 checkpoint or raw Hydra backup: the whitelist-based EMA export is the

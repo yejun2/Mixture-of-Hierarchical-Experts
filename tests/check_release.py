@@ -43,7 +43,7 @@ def main():
         assert "/" + "SSD4" + "/" not in text and "/" + "workspace" + "/base" not in text, f"Machine path in {path.relative_to(ROOT)}"
     if args.check_weights:
         from utils.checkpoint_utils import read_checkpoint
-        weight_path = ROOT / "checkpoints/celebahq_120000_ema.pt"
+        weight_path = ROOT / "checkpoints/moh_celebahq_ema.pt"
         checkpoint = read_checkpoint(weight_path)
         assert set(checkpoint) == {"format", "ema", "args", "train_steps", "metadata"}
         assert set(checkpoint["args"]) == {"model", "data", "is_latent", "use_latent", "vae", "train", "ode", "sde"}
@@ -54,7 +54,7 @@ def main():
         manifest = json.loads(weight_path.with_suffix(".json").read_text())
         with weight_path.open("rb") as stream:
             assert hashlib.file_digest(stream, "sha256").hexdigest() == manifest["sha256"]
-        coco_path = ROOT / "checkpoints/coco_90000_ema.pt"
+        coco_path = ROOT / "checkpoints/moh_coco_ema.pt"
         coco = read_checkpoint(coco_path)
         assert coco["train_steps"] == 90000 and len(coco["ema"]) == 934
         assert coco["args"]["model"]["params"]["has_text"]

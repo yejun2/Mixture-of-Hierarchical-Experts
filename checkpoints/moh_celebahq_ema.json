@@ -7,7 +7,7 @@
   "historical_fid_remeasured": false,
   "historical_real_images": 4992,
   "historical_fake_images": 4992,
-  "filename": "celebahq_120000_ema.pt",
+  "filename": "moh_celebahq_ema.pt",
   "sha256": "0c1d625b9267dbebdf3cb2fdc88f0f3f24354978dad7620480513b060e5bf717",
   "bytes": 516349446,
   "all_ema_tensors_bitwise_equal": true,

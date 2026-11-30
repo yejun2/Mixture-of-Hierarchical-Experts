@@ -105,7 +105,7 @@ def benchmark_pair(args, eager, graph, x, t, captions, noise, sample, vae):
 @torch.inference_mode()
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ckpt", type=Path, default=ROOT / "checkpoints/coco_90000_ema.pt")
+    parser.add_argument("--ckpt", type=Path, default=ROOT / "checkpoints/moh_coco_ema.pt")
     parser.add_argument("--caption-features", type=Path, required=True, help=".npy array [captions, tokens, features]")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--path", choices=["baseline", "bf16-graphs", "paired"], default="baseline")

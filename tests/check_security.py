@@ -113,12 +113,16 @@ class SecurityChecks(unittest.TestCase):
 
     def test_public_checksum_is_checked_before_deserialization(self):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "coco_90000_ema.pt"
-            path.write_bytes(b"altered-public-export")
-            with patch("utils.checkpoint_utils.torch.load") as loader:
-                with self.assertRaisesRegex(ValueError, "checksum"):
-                    read_checkpoint(path)
-                loader.assert_not_called()
+            filenames = ("moh_celebahq_ema.pt", "moh_coco_ema.pt",
+                         "celebahq_120000_ema.pt", "coco_90000_ema.pt")
+            for filename in filenames:
+                with self.subTest(filename=filename):
+                    path = Path(directory) / filename
+                    path.write_bytes(b"altered-public-export")
+                    with patch("utils.checkpoint_utils.torch.load") as loader:
+                        with self.assertRaisesRegex(ValueError, "checksum"):
+                            read_checkpoint(path)
+                        loader.assert_not_called()
 
     def test_dataset_decoding_leaves_pickle_opaque_and_rejects_object_numpy(self):
         features = np.arange(24, dtype=np.float32).reshape(2, 3, 4)

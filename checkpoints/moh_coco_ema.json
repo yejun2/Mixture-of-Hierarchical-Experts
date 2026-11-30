@@ -21,7 +21,7 @@
   "historical_fid_remeasured": false,
   "historical_real_images": 4992,
   "historical_fake_images": 4992,
-  "filename": "coco_90000_ema.pt",
+  "filename": "moh_coco_ema.pt",
   "sha256": "27639fa796cc15c9157793670f84875ffd1e1ef4cf8c5fdec8879b1b8b20aabb",
   "bytes": 951646348,
   "all_ema_tensors_bitwise_equal": true,

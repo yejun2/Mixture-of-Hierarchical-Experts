@@ -47,7 +47,7 @@ def real_latents(data_root, limit, rank, world):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", type=Path, required=True)
-    parser.add_argument("--ckpt", type=Path, default=ROOT / "checkpoints/celebahq_120000_ema.pt")
+    parser.add_argument("--ckpt", type=Path, default=ROOT / "checkpoints/moh_celebahq_ema.pt")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--samples", type=int, default=4992)
     parser.add_argument("--real-samples", type=int, default=19968)

@@ -69,7 +69,7 @@ def assign_stats(metric, prefix, values):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", type=Path, required=True)
-    parser.add_argument("--ckpt", type=Path, default=ROOT / "checkpoints/coco_90000_ema.pt")
+    parser.add_argument("--ckpt", type=Path, default=ROOT / "checkpoints/moh_coco_ema.pt")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--samples", type=int, default=4992)
     parser.add_argument("--real-samples", type=int, default=19968)

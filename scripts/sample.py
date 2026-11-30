@@ -48,7 +48,7 @@ def main():
     if not torch.cuda.is_available():
         parser.error("CUDA is required")
     text_conditioned = args.dataset == "coco"
-    args.ckpt = args.ckpt or ROOT / "checkpoints" / ("coco_90000_ema.pt" if text_conditioned else "celebahq_120000_ema.pt")
+    args.ckpt = args.ckpt or ROOT / "checkpoints" / ("moh_coco_ema.pt" if text_conditioned else "moh_celebahq_ema.pt")
     args.output_dir = args.output_dir or ROOT / "samples" / args.dataset
     if args.path == "auto":args.path = "baseline" if text_conditioned else "bf16-graphs"
     if args.amp == "auto":args.amp = "fp32" if text_conditioned and args.path == "baseline" else "bf16"

@@ -33,19 +33,28 @@ Lower is better.
 
 | Dataset | ZigMa FID ↓ | MoH-Base (ours) FID ↓ | Our model weights |
 | --- | ---: | ---: | --- |
-| CelebA-HQ | 14.27 | **7.99** | Coming soon |
-| MS-COCO | 41.80 | **20.00** | Coming soon |
+| CelebA-HQ | 14.27 | **7.99** | [Download](https://github.com/yejun2/Mixture-of-Hierarchical-Experts/releases/download/v1.0.0/moh_celebahq_ema.pt) |
+| MS-COCO | 41.80 | **20.00** | [Download](https://github.com/yejun2/Mixture-of-Hierarchical-Experts/releases/download/v1.0.0/moh_coco_ema.pt) |
 
-**Weight download links will be added here.** Checkpoint binaries are excluded
-from Git and are not included in a clone. Once available, place the selected
-EMA export in `checkpoints/`:
+Download the verified EMA exports from the [v1.0.0 release](https://github.com/yejun2/Mixture-of-Hierarchical-Experts/releases/tag/v1.0.0).
+Checkpoint binaries are excluded from Git and are not included in a clone.
+Place the selected EMA export in `checkpoints/`:
 
-| Dataset | Training step | Checkpoint path |
-| --- | ---: | --- |
-| CelebA-HQ 256 | 120,000 | `checkpoints/celebahq_120000_ema.pt` |
-| COCO 2014 | 90,000 | `checkpoints/coco_90000_ema.pt` |
+| Dataset | Checkpoint path |
+| --- | --- |
+| CelebA-HQ 256 | `checkpoints/moh_celebahq_ema.pt` |
+| COCO 2014 | `checkpoints/moh_coco_ema.pt` |
 
-The repository includes JSON manifests with expected SHA256 hashes.
+```bash
+mkdir -p checkpoints
+curl -fL --retry 3 -o checkpoints/moh_celebahq_ema.pt \
+  https://github.com/yejun2/Mixture-of-Hierarchical-Experts/releases/download/v1.0.0/moh_celebahq_ema.pt
+curl -fL --retry 3 -o checkpoints/moh_coco_ema.pt \
+  https://github.com/yejun2/Mixture-of-Hierarchical-Experts/releases/download/v1.0.0/moh_coco_ema.pt
+```
+
+The repository includes JSON manifests and `checkpoints/SHA256SUMS` with expected
+SHA256 hashes.
 Each sampler needs only its dataset's checkpoint. The exports preserve the
 original EMA tensors and dtypes, without credentials or optimizer state.
 They support generation/evaluation; resuming training requires a full training
@@ -165,7 +174,7 @@ images or latent shards.
 
 ```bash
 python scripts/sample.py --dataset celebahq \
-  --ckpt checkpoints/celebahq_120000_ema.pt \
+  --ckpt checkpoints/moh_celebahq_ema.pt \
   --path bf16-graphs --amp bf16 --batch-size 1 \
   --num-images 4 --seed 0 --output-dir samples/celebahq_bf16_graphs
 ```
@@ -174,7 +183,7 @@ python scripts/sample.py --dataset celebahq \
 
 ```bash
 python scripts/sample.py --dataset coco \
-  --ckpt checkpoints/coco_90000_ema.pt \
+  --ckpt checkpoints/moh_coco_ema.pt \
   --prompt "A red bus driving along a city street." \
   --path baseline --amp fp32 --batch-size 4 \
   --num-images 4 --seed 0 --output-dir samples/coco_fp32
@@ -184,7 +193,7 @@ python scripts/sample.py --dataset coco \
 
 ```bash
 python scripts/sample.py --dataset coco \
-  --ckpt checkpoints/coco_90000_ema.pt \
+  --ckpt checkpoints/moh_coco_ema.pt \
   --prompt "A red bus driving along a city street." \
   --path bf16-graphs --amp bf16 --batch-size 1 \
   --num-images 4 --seed 0 --output-dir samples/coco_bf16_graphs
@@ -219,7 +228,7 @@ reference images. Replace shard paths with your own directories.
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
   scripts/reproduce_celebahq.py --data-root /path/to/celebahq-shards \
-  --ckpt checkpoints/celebahq_120000_ema.pt \
+  --ckpt checkpoints/moh_celebahq_ema.pt \
   --amp bf16 --path bf16-graphs --batch-size 1 \
   --samples 4992 --real-samples 19968 --seed 0 --allow-tf32 \
   --output-dir outputs/celebahq_fid_bf16_graphs
@@ -230,7 +239,7 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
   scripts/reproduce_coco.py --data-root /path/to/coco-shards \
-  --ckpt checkpoints/coco_90000_ema.pt \
+  --ckpt checkpoints/moh_coco_ema.pt \
   --amp fp32 --path baseline --batch-size 4 \
   --samples 4992 --real-samples 19968 --seed 0 --allow-tf32 \
   --output-dir outputs/coco_fid_fp32
@@ -241,7 +250,7 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
   scripts/reproduce_coco.py --data-root /path/to/coco-shards \
-  --ckpt checkpoints/coco_90000_ema.pt \
+  --ckpt checkpoints/moh_coco_ema.pt \
   --amp bf16 --path bf16-graphs --batch-size 1 --caption-choice-batch-size 4 \
   --samples 4992 --real-samples 19968 --seed 0 --allow-tf32 \
   --output-dir outputs/coco_fid_bf16_graphs
@@ -289,7 +298,7 @@ To check native versus accelerated CelebA BF16 inference:
 
 ```bash
 python scripts/cuda_opt/validate_bf16_inference.py \
-  --ckpt checkpoints/celebahq_120000_ema.pt --output-dir outputs/validation \
+  --ckpt checkpoints/moh_celebahq_ema.pt --output-dir outputs/validation \
   --seeds 16 --timesteps 9 --sample-seeds 0,1,2,3 --trajectory-check \
   --vae /path/to/local/sd-vae-ft-ema
 ```
