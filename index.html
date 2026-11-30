@@ -6,7 +6,7 @@
   <meta name="description" content="Mixture-of-Hierarchical Experts, a timestep-adaptive Mamba backbone for vision diffusion. NeurIPS 2026 poster.">
   <meta name="theme-color" content="#faf8ff">
   <title>Mixture-of-Hierarchical Experts: Optimized Mamba Architecture for Vision Diffusion</title>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script src="page.js?v=4" defer></script>
 </head>
 <body>
@@ -215,8 +215,8 @@
           <table aria-labelledby="scan-title">
             <thead><tr><th scope="col">Scan order</th><th scope="col">FID<sup>5k</sup></th></tr></thead>
             <tbody>
-              <tr><th scope="row">ZigMa (zigzagN8)</th><td>12.37</td></tr>
-              <tr><th scope="row">Vim (v2)</th><td class="result">11.93</td></tr>
+              <tr><th scope="row">zigzagN8</th><td>12.37</td></tr>
+              <tr><th scope="row">v2</th><td class="result">11.93</td></tr>
             </tbody>
           </table>
         </div>
@@ -234,7 +234,7 @@
               <tr><th scope="row">Full MoH-Base with adaptive stage selection</th><td class="result">9.28</td></tr>
             </tbody>
           </table>
-          <p class="note">The full-model ablation (9.28) uses AMP-FP16. The final CelebA-HQ result (7.99) uses AMP-BF16.</p>
+          <p class="note">For a fair comparison of routing variants, this table reports the full model’s AMP-FP16 result (9.28 FID). The final CelebA-HQ benchmark uses AMP-BF16 (7.99 FID).</p>
         </div>
       </div>
     </section>
