@@ -56,11 +56,11 @@ section[id] { scroll-margin-top: 2.5rem; }
 }
 
 .hero { padding: 3.9rem 0 2.35rem; background: radial-gradient(ellipse at 50% 15%, #eadbf9 0%, #f5edfb 52%, var(--paper) 96%); }
-.hero-copy { max-width: 935px; margin-inline: auto; text-align: center; }
+.hero-copy { max-width: 1060px; margin-inline: auto; text-align: center; }
 .venue { color: var(--deep); font-size: 1rem; font-weight: 650; }
 .venue strong { font-size: 1.25em; font-weight: 750; }
 h1, h2 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.045em; line-height: 1.02; font-weight: 540; }
-h1 { margin-top: 1rem; color: #111; font-size: clamp(2.1rem, 6vw, 5rem); }
+h1 { margin-top: 1rem; color: #111; font-size: clamp(1.1rem, 5.3vw, 4rem); }
 .title-line { display: block; text-wrap: balance; }
 .title-initial { color: var(--purple); }
 .subtitle { display: block; max-width: 47rem; margin: .9rem auto 0; font-family: var(--sans); font-size: clamp(1.02rem, 2vw, 1.32rem); font-weight: 560; letter-spacing: 0; line-height: 1.35; text-wrap: balance; }
