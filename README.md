@@ -105,6 +105,13 @@ For accelerated BF16, use `--amp bf16 --path bf16-graphs --batch-size 1`;
 COCO FID additionally uses `--caption-choice-batch-size 4`.
 See [inference options](docs/INFERENCE.md) and [evaluation protocol](docs/REPRODUCIBILITY.md).
 
-## Acknowledgment
-
 ## Citation
+
+```bibtex
+@inproceedings{jungmixture,
+  title     = {Mixture-of-Hierarchical Experts: Optimized Mamba Architecture for Vision Diffusion},
+  author    = {Jung, Yejun and Kim, Dongyun and Park, Jinsun},
+  booktitle = {The Fortieth Annual Conference on Neural Information Processing Systems},
+  year      = {2026}
+}
+```
