@@ -1,0 +1,24 @@
+[
+  {
+    "dataset": "coco",
+    "amp": "fp32",
+    "path": "baseline",
+    "allow_tf32": true,
+    "batch": 2,
+    "nfe_50": 56,
+    "nfe_250": 56,
+    "all_denoiser_times_and_outputs_bitwise_equal": true,
+    "final_latents_bitwise_equal": true
+  },
+  {
+    "dataset": "celebahq",
+    "amp": "bf16",
+    "path": "bf16-graphs",
+    "allow_tf32": true,
+    "batch": 1,
+    "nfe_50": 62,
+    "nfe_250": 62,
+    "all_denoiser_times_and_outputs_bitwise_equal": true,
+    "final_latents_bitwise_equal": true
+  }
+]

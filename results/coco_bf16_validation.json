@@ -1,0 +1,90 @@
+{
+  "validation_date": "2026-11-30",
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "model_and_weights_unchanged": true,
+  "celeb_runner_unchanged": true,
+  "same_process_exactness": {
+    "graphs_exact_tf32_on": {
+      "passed": true,
+      "forwards": 48,
+      "forced_encoder_branches": 6,
+      "forced_decoder_routes": 1,
+      "samples": 4,
+      "compared_ode_calls": 308
+    },
+    "graphs_exact_tf32_off": {
+      "passed": true,
+      "forwards": 48,
+      "forced_encoder_branches": 6,
+      "forced_decoder_routes": 1,
+      "samples": 4,
+      "compared_ode_calls": 284
+    },
+    "celeb_regression": {
+      "passed": true,
+      "forwards": 8,
+      "forced_encoder_branches": 15,
+      "forced_decoder_routes": 3,
+      "samples": 1,
+      "compared_ode_calls": 74
+    }
+  },
+  "prompt_cli": {
+    "passed": true,
+    "actual_prompt_cli_images_verified": 2,
+    "amp": "bf16",
+    "path": "bf16-graphs",
+    "batch_size": 1,
+    "allow_tf32": true,
+    "prompt_encoding": "SD1.5 CLIP FP32, pinned revision from sampling metadata",
+    "images": [
+      {
+        "file": "000000.png",
+        "sha256": "13300ead96ab4a0d2de9ae73c19c2de6756acfebb9f3cec137fd11c0868b2ac5"
+      },
+      {
+        "file": "000001.png",
+        "sha256": "1d6b97a2c269bd880523731b296e4ecc2085c3f0b6053abf1d4fc27d5efe7967"
+      }
+    ]
+  },
+  "integrity": {
+    "passed": true,
+    "original_source_files_unchanged": {
+      "research": 83,
+      "earlier_release": 83
+    },
+    "backup_files_unchanged": 7,
+    "common_model_and_existing_graph_files_unchanged": [
+      "model_hierarchy_hybrid.py",
+      "model_hierarchy_only.py",
+      "model_zigma.py",
+      "moh_cuda/bf16_inference.py",
+      "moh_cuda/dynamic_decoder.py"
+    ],
+    "checkpoint_sha256": {
+      "coco_90000_ema": "27639fa796cc15c9157793670f84875ffd1e1ef4cf8c5fdec8879b1b8b20aabb",
+      "celebahq_120000_ema": "0c1d625b9267dbebdf3cb2fdc88f0f3f24354978dad7620480513b060e5bf717"
+    }
+  },
+  "fid_more_real": {
+    "fp32_native_batch4": 20.657182693481445,
+    "bf16_native_batch4": 20.631683349609375,
+    "bf16_graphs_batch1": 20.665281295776367
+  },
+  "fid_scope": "19968 real / 4992 unique generated, matching stored captions/noise seeds. Native batch4 and graph batch1 differ in denoiser/VAE batching.",
+  "speedup_bf16_native_to_graphs_forward": 2.51367289514659,
+  "speedup_bf16_native_to_graphs_sampling": 2.4203169035596623,
+  "exactness_scope": "BF16 native vs graphs in one process; does not assert FP32/BF16 or separate-process bitwise identity",
+  "final_release_checks": {
+    "source_config_credential_path_and_checkpoint_schema": "passed",
+    "public_candidate_file_count": 140,
+    "weights_data_builds_logs_and_private_history_excluded": true,
+    "gpu_0_to_3_idle_after_completion": true
+  }
+}

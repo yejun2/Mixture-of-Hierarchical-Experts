@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the associated MoH paper when its publication details are available, and acknowledge the upstream projects listed in THIRD_PARTY.md."
+type: software
+title: "Mixture-of-Hierarchy Mamba (MoH)"
+authors:
+  - name: "MoH contributors"
+license: Apache-2.0
+abstract: "Curated research implementation and BF16 inference path for hierarchical Mamba diffusion."

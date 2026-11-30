@@ -1,0 +1,294 @@
+{
+  "date": "2026-11-29",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.4.1+cu124",
+  "celebahq_parameters": 129017751,
+  "coco_parameters": 237832653,
+  "ema_export": {
+    "source_sha256": "2a412d4850c591150019057abca5b18f9d2d56fd2758cd3e6ec6f5298a67843f",
+    "train_steps": 120000,
+    "tensor_entries": 810,
+    "weight_bytes": 516071024,
+    "historical_fid": 7.991929054260254,
+    "historical_fid_remeasured": false,
+    "historical_real_images": 4992,
+    "historical_fake_images": 4992,
+    "filename": "celebahq_120000_ema.pt",
+    "sha256": "0c1d625b9267dbebdf3cb2fdc88f0f3f24354978dad7620480513b060e5bf717",
+    "bytes": 516349446,
+    "all_ema_tensors_bitwise_equal": true,
+    "config_sha256": "f99f4681ac5713d5322051f95ad0344f6719a6114c32cb725b4687159259b4f6"
+  },
+  "source_curation": {
+    "model_hierarchy_hybrid.py": {
+      "source_sha256": "deb696de653cafb778b83b2a21cd1eb0923a78f9ade85fc8932da308e5cbe3f9",
+      "source_lines": 18026,
+      "release_lines": 12748,
+      "kept_definitions": [
+        "Aux4x4DecoderContextAdapter",
+        "ChildOffsetPositionalEmbedding",
+        "ConvResidualBlock2d",
+        "DecoderFusionStage",
+        "DepthwiseSeparableConv2d",
+        "FactorizedRouterMLP",
+        "FinalSkipRefiner",
+        "FullIndependentGuidedOrdinalMambaDepthProcessor",
+        "GuidedOrdinalRoutedEncoderMambaDepthProcessor",
+        "GuidedResolutionOrdinalDepthGate",
+        "HierarchicalMambaHybrid",
+        "IntegratedHierarchicalRoutingController",
+        "IntegratedScanContextRoutingV1Controller",
+        "LearnedDownsample2d",
+        "MapConvResidualStack",
+        "MapMambaResidualProcessor",
+        "MapPredictionHead",
+        "MapWindowMambaResidualProcessor",
+        "NHWCConvStack",
+        "OrdinalRoutedEncoderMambaDepthProcessor",
+        "PhaseFoldCMRDownsample2d",
+        "PhaseFoldMLPDownsample2d",
+        "ResolutionOrdinalDepthGate",
+        "RoutedCompressionDownsample2d",
+        "RoutedEncoderMambaDepthProcessor",
+        "RoutedMambaSizeProcessor",
+        "RoutedStateMambaBlock",
+        "SparseScanTypeRoutedMambaProcessor",
+        "SpatialFusionBlock",
+        "StageConditionalScanTypeRouter",
+        "StageContentAwareChannelGate",
+        "StageContentAwareSpatialGate",
+        "StageContributionRouter",
+        "StageDeltaModulationController",
+        "StageSSMCenteredDynamicsRouter",
+        "StageSSMDynamicsRouter",
+        "StageSSMNormalizedDynamicsRouter",
+        "_collect_dsde_block_stats",
+        "_dsde_v2_stats",
+        "_dsde_v3_stats",
+        "_dsde_v4_stats",
+        "_dsde_v5_stats",
+        "_mamba_retention_score",
+        "_offset_mamba_delta_bias",
+        "_wrap_dsde_tail_blocks",
+        "is_auto_stage_spec",
+        "make_spatial_conv2d",
+        "parse_bool_value",
+        "parse_compute_preset_spec",
+        "parse_csv_spec",
+        "parse_stage_compute_preset_override_spec",
+        "parse_stage_override_spec",
+        "parse_stage_string_override_spec",
+        "resolve_stage_spec",
+        "round_dim_to_multiple"
+      ],
+      "removed_definitions": [
+        "AllMLPStageProjector",
+        "ContextConditionedDenoisingHead",
+        "ContextMemoryPhaseShiftDecoder",
+        "ContextMemoryPhaseShiftDecoderStage",
+        "DynamicBottleneckHierarchicalMambaHybrid",
+        "HierarchyContextDenoiserV1",
+        "HierarchyContextFinalHeadV3",
+        "HierarchyContextMemoryPhaseShiftDecoderV1",
+        "HierarchySegFormerAllMLPDecoderV1",
+        "HierarchyStageContextPhaseShiftDecoderV1",
+        "HierarchySubpixelShiftMLPDecoderV1",
+        "HierarchyTokenMLPDecoderV1",
+        "HierarchyTopFormerTokenPyramidDecoderV1",
+        "PhaseSubpixelUpsample",
+        "SegFormerAllMLPDecoder",
+        "ShiftWiseMLPBlock",
+        "ShiftWiseMLPStack",
+        "StageContextPhaseShiftDecoder",
+        "StageContextPhaseShiftDecoderStage",
+        "StageContextProjector",
+        "StageContextScoreExpertHead",
+        "SubpixelShiftMLPDecoderStage",
+        "TokenMLPDecoderStage",
+        "TokenWiseMLPBlock",
+        "TokenWiseMLPStack",
+        "TopFormerTokenPyramidDecoder"
+      ],
+      "retained_definition_ast_equal": true
+    },
+    "model_hierarchy_only.py": {
+      "source_sha256": "a90c0a771900fd1ad3e0a15b479e7c851d4c4ea919e40f394b347aa0c98f567f",
+      "source_lines": 1332,
+      "release_lines": 126,
+      "kept_definitions": [
+        "AnchorPositionalEmbedding",
+        "ConvUpsampleBlock",
+        "StageTimestepGate",
+        "parse_stage_resolution_spec"
+      ],
+      "removed_definitions": [
+        "AnchorConvUpsampleHead",
+        "AnchorPredictionHead",
+        "FusionResidualBlock",
+        "HierarchicalLocalCompressor",
+        "HierarchicalMambaLocal",
+        "MultiScaleFusionHead",
+        "StageAlignToAnchor"
+      ],
+      "retained_definition_ast_equal": true
+    }
+  },
+  "source_comparison": {
+    "bitwise_equal_cases": 48,
+    "passed": true
+  },
+  "bf16_equivalence": {
+    "passed": true,
+    "same_process": true,
+    "forward_cases": 160,
+    "encoder_branches": 15,
+    "decoder_routes": 3,
+    "generation_seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "trajectory_calls": 278,
+    "latents_and_pixels_bitwise_equal": true
+  },
+  "cli": {
+    "accelerated": {
+      "images": 4,
+      "image_size": [
+        256,
+        256
+      ],
+      "finite_latents": true
+    },
+    "baseline": {
+      "images": 1,
+      "image_size": [
+        256,
+        256
+      ],
+      "finite_latents": true
+    },
+    "separate_cli_seed0_latent_equal": false,
+    "training_checkpoint_weights_only_loadable": true,
+    "training_checkpoint_step": 1,
+    "separate_process_seed0_difference": {
+      "latent_max_abs": 0.09020896255970001,
+      "latent_relative_l2": 0.009414857253432274,
+      "pixel_mean_abs_0_to_255": 0.4228922526041667
+    }
+  },
+  "fid_identical_directory_smoke": {
+    "fid": -0.0002569170028436929,
+    "counts": {
+      "real": 4,
+      "fake": 4
+    },
+    "feature": 2048,
+    "preprocessing": "RGB uint8, no resizing or cropping",
+    "selection": "sorted filenames"
+  },
+  "training_smoke": {
+    "steps": 1,
+    "precision": "bf16",
+    "synthetic_latents": true,
+    "wandb_enabled": false,
+    "backward_optimizer_ema_checkpoint_passed": true,
+    "fid_real_images": 2,
+    "fid_fake_images": 2,
+    "historical_score_reproduction": false
+  },
+  "original_integrity": {
+    "staging": {
+      "checked_files": 83,
+      "changed": [],
+      "missing": []
+    },
+    "research": {
+      "checked_files": 83,
+      "changed": [],
+      "missing": []
+    }
+  },
+  "not_performed": [
+    "fresh_environment_install",
+    "full_distributed_training",
+    "historical_4992_image_fid"
+  ],
+  "coco_architecture_smoke": {
+    "passed": true,
+    "model_parameters": 237832653,
+    "precision": "bf16",
+    "output_shape": [
+      1,
+      4,
+      32,
+      32
+    ],
+    "caption_shape": [
+      1,
+      77,
+      768
+    ],
+    "finite_forward_and_backward": true,
+    "random_initialization": true,
+    "historical_checkpoint": false
+  },
+  "validated_source_sha256": {
+    "datasets/__init__.py": "ff80dea0b5437ba905656774db959d4f12b68b51a8a4b8f3e327d91d4a3c37ab",
+    "datasets/clip.py": "613d082cbf71b4aed2a2dcf6a7d04394c5b52f7606effe9b030e2c7dcc51b9ed",
+    "datasets/wds_dataloader.py": "0f73cb28c881ae7be5239d65f79e3ec5db47a2e1f94d8c38c619301dc440d694",
+    "dis_causal_conv1d/causal_conv1d/__init__.py": "d34110b725cfef728ef7ebac38b143434d7863a66125b0543a18c5f0c818e615",
+    "dis_causal_conv1d/causal_conv1d/causal_conv1d_interface.py": "38066dac73e6fc2fed284630afc3b4400af3cb9ffb9d002a72a7eab4612d6d84",
+    "dis_causal_conv1d/setup.py": "1cfc9309c37c16aa493ec1012086f9f1a5db9f471b8ac56b692816b791a31939",
+    "dis_causal_conv1d/tests/test_causal_conv1d.py": "c65457697f118105e7a1bb26291db22f4f9db70a70e8218f1e3ef5b563539b6d",
+    "dis_mamba/__init__.py": "93b39ef12712e84b623818d6737c4dcc09cdafa7ef53af4df5097c017c26042d",
+    "dis_mamba/mamba_ssm/__init__.py": "c9a98f41310dc6d43279c0742dc70ea74bce3839e90c79886f0134c27e73daac",
+    "dis_mamba/mamba_ssm/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dis_mamba/mamba_ssm/models/mixer_seq_simple.py": "f0313cca3909da2b0449d317eda17a1f4388b20ceeaff7733e9a6890f986ce45",
+    "dis_mamba/mamba_ssm/modules/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dis_mamba/mamba_ssm/modules/mamba_simple.py": "29f95edea4bb3303159d91db9972f8bfadbb9560bba05f6ba292457918b1a9f7",
+    "dis_mamba/mamba_ssm/ops/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dis_mamba/mamba_ssm/ops/selective_scan_interface.py": "8c9ed4a19c2b655e3a5895548830491af17b9598af20464f50afc880c548c06d",
+    "dis_mamba/mamba_ssm/ops/triton/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dis_mamba/mamba_ssm/ops/triton/layernorm.py": "e03a0a5ef035fc90e9ffbb07fcb846de47da8b76ee80b4d88487069f6c077671",
+    "dis_mamba/mamba_ssm/ops/triton/selective_state_update.py": "b29627ec0290007174fe30fdcd8fe039cb1520bff104bd2c2ef57c49ae56b6f3",
+    "dis_mamba/mamba_ssm/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dis_mamba/mamba_ssm/utils/generation.py": "5edf89e663767112dbba45dfd846b1a8eaa2385104707b7d49a2d97b58d7dd43",
+    "dis_mamba/mamba_ssm/utils/hf.py": "aa6f3a349826612bf3b310d209ebe50546bf1b2be9bcee3d5959cabfa7d235f6",
+    "dis_mamba/setup.py": "30b9affb34a1dff4abbb4ba571db5bb4e1bd566d1282385c2fd80222e047e941",
+    "dis_mamba/test_mamba_module.py": "da9ec7a8876d75c757d96108fea332cd891bd3e2ed6028790ee9d9c9e655c639",
+    "dis_mamba/tests/ops/test_selective_scan.py": "6b693db1e18b59667d446aca470e411ad057594a18473734114f39f193592ad2",
+    "dis_mamba/tests/ops/triton/test_selective_state_update.py": "c6fd37acb43db825ed6d1deb9354685deb3e8d26fb14bc6a22af70ede8fe5d95",
+    "model_hierarchy_hybrid.py": "6a37a3cab40841d2f85a2d348d6e90e7ae7f1acc6bdaba37399524c705b6c574",
+    "model_hierarchy_only.py": "5d0bc872bc6237454b00a7a03e28b9a63a510329b57f55b5cb00ce009c027e51",
+    "model_zigma.py": "2ecaa81d7d2b9cac89f63d276f6c838ad54313f7b4cc2ec08d0872d2507abd4d",
+    "moh_cuda/__init__.py": "c5085ae69917705f56a53457ce3bee01dcffa3b6db285d324a18306b5e278071",
+    "moh_cuda/batch1_graphs.py": "617da4c836be80eb2251d80669a2973f35d0e201e2308d6674cb45a634608874",
+    "moh_cuda/bf16_inference.py": "5d9d442867f715415bd7039556a3912607249f39aa2c9191c13f25268d2257cb",
+    "moh_cuda/dynamic_decoder.py": "fbc81c3cddf0d5f8ef847d2b2c489104b0379efd4ec067254a00536330e810d9",
+    "moh_cuda/fused_groupnorm_gelu.py": "119cd01920ba3a55fa32c410a54bbe461912647df9c60f467dbd454fa09d0c3e",
+    "my_metrics.py": "6a9f6c987b1f55d3dcabfe6b9b474afd6f6149eba835de5743909fe034af3ebe",
+    "scripts/benchmark_inference_latency.py": "bf36bd7afd3df35d4c5a5559bd9c513148e917fe9bc2025f61ee167b65f7d836",
+    "scripts/cuda_opt/validate_bf16_inference.py": "f2e4baa84946bfae18dd48191ca76733acd76405a027b28968ebd345c931480a",
+    "scripts/evaluate_fid.py": "ed2900d41df23f2aff3a375e2eb0d95073f23936742264551e7d23c3f5a8f644",
+    "scripts/export_checkpoint.py": "6270bd9a6aae86911e55d9cf30983464acb2fd767bab000967ec0652f71dabb1",
+    "scripts/sample.py": "c9abaab39343f97d5b600c408a0b553ae26fc9b904b6c35d0e245219d560b393",
+    "scripts/train.py": "93593293b41da4d0f4b4c3edd84c262feb8f842965b5737bb02465ae92124481",
+    "tests/check_models.py": "483521076f3734136e7d238536c575b09b25b8bdd56766769e21e60cce1dc856",
+    "tests/check_release.py": "f88f4b7f2c8c6ac284a2b6ddb29a777401d6476402515ffb5b2cf95cdc30be53",
+    "train_acc.py": "3adeab9a8168829a99023f7d1b1d688b2e5e0494be59dc0d3d6c73952c3a88a5",
+    "transport/__init__.py": "4e86588391c039c3fb478e746037d4cbe29846c4911d2aee8f0121039a66bfc1",
+    "transport/integrators.py": "3eb717d9e6a202bfbc0638a1760ce8cb29b46b25fe0ff97ff25af1ba44230e30",
+    "transport/path.py": "656f47b4e41ab4ad78f688521deea92ca1b1bf98298192c81c0879f990450f23",
+    "transport/transport.py": "a840e28f19a8f30efbd823b14398ff26a6ec9e97c48d84a62704efc9cf5528bc",
+    "transport/utils.py": "0c2682c0bbf4f56b99abd56627e0b5704ff910a5df56b37b49a9cfeb9aeb21e0",
+    "utils/__init__.py": "c6d055286b593f0ae22ea3dd2db9ad8146b71300b50c4929106dfd93afb9c1db",
+    "utils/checkpoint_utils.py": "64c6b8d44bcc20735e3c004174d9a2b75e9cb205275d1fa5b30cdcd8f19c3366",
+    "utils/train_utils.py": "f63b1f54b6c3bdd30259fb355be3486f6a47391da7cec27d38372fc4e7ecb4f7",
+    "utils/train_utils_args.py": "482124d08467489e8aee69c2b3eefa32fe70b8fb5b6799836aa0037ec15eb45c",
+    "utils/utils_gilbert.py": "e9bdb2ce3cf72d5f100f733db82cb7ce20ae2a63b47a155984b930366c418be8",
+    "utils/utils_zigzag.py": "d75269f2e6cb5b1f5b0d1bd0501e079f481dc33a3a7203818232e47c30080d7d",
+    "wandb_utils.py": "1a26db357d8db789a52f5a6f478230b732e03ae6570f9a0c7631d515ba0abe25"
+  }
+}

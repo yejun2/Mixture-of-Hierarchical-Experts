@@ -1,0 +1,141 @@
+{
+  "path": "paired",
+  "amp": "bf16",
+  "batch_size": 1,
+  "allow_tf32": true,
+  "torch": "2.4.1+cu124",
+  "gpu": "NVIDIA RTX A6000",
+  "warmup": 30,
+  "iters": 100,
+  "seed": 0,
+  "forward_equal": true,
+  "sampling": [
+    {
+      "seed": 0,
+      "caption_index": 0,
+      "seconds": {
+        "baseline": 3.8425602316856384,
+        "bf16-graphs": 1.5714466674253345
+      },
+      "nfe": {
+        "baseline": 74,
+        "bf16-graphs": 74
+      },
+      "latents_equal": true,
+      "pixels_equal": true,
+      "finite": true
+    },
+    {
+      "seed": 1,
+      "caption_index": 1,
+      "seconds": {
+        "bf16-graphs": 1.6942805899307132,
+        "baseline": 4.100226837210357
+      },
+      "nfe": {
+        "bf16-graphs": 80,
+        "baseline": 80
+      },
+      "latents_equal": true,
+      "pixels_equal": true,
+      "finite": true
+    },
+    {
+      "seed": 2,
+      "caption_index": 2,
+      "seconds": {
+        "baseline": 3.7926818700507283,
+        "bf16-graphs": 1.5703093679621816
+      },
+      "nfe": {
+        "baseline": 74,
+        "bf16-graphs": 74
+      },
+      "latents_equal": true,
+      "pixels_equal": true,
+      "finite": true
+    },
+    {
+      "seed": 3,
+      "caption_index": 3,
+      "seconds": {
+        "bf16-graphs": 1.3284201128408313,
+        "baseline": 3.184469905681908
+      },
+      "nfe": {
+        "bf16-graphs": 62,
+        "baseline": 62
+      },
+      "latents_equal": true,
+      "pixels_equal": true,
+      "finite": true
+    }
+  ],
+  "forward_output_dtype": {
+    "baseline": "torch.bfloat16",
+    "bf16-graphs": "torch.bfloat16"
+  },
+  "graph_tensor_dtypes": {
+    "static_x": "torch.float32",
+    "static_t": "torch.float32",
+    "static_y": "torch.float32",
+    "condition": "torch.bfloat16",
+    "encoder_text": "torch.bfloat16"
+  },
+  "forward_cuda_event_ms": {
+    "baseline": {
+      "mean": 50.196441383361815,
+      "median": 50.215423583984375,
+      "min": 49.58924865722656,
+      "max": 50.97574234008789
+    },
+    "bf16-graphs": {
+      "mean": 19.969360961914063,
+      "median": 19.968000411987305,
+      "min": 19.949567794799805,
+      "max": 20.07961654663086
+    }
+  },
+  "forward_wall_ms": {
+    "baseline": {
+      "mean": 50.216432586312294,
+      "median": 50.23464094847441,
+      "min": 49.60873071104288,
+      "max": 50.99830124527216
+    },
+    "bf16-graphs": {
+      "mean": 19.98894028365612,
+      "median": 19.98762460425496,
+      "min": 19.968630746006966,
+      "max": 20.098499953746796
+    }
+  },
+  "sampling_seconds": {
+    "baseline": {
+      "mean": 3.729984711157158,
+      "median": 3.8176210508681834,
+      "min": 3.184469905681908,
+      "max": 4.100226837210357
+    },
+    "bf16-graphs": {
+      "mean": 1.5411141845397651,
+      "median": 1.570878017693758,
+      "min": 1.3284201128408313,
+      "max": 1.6942805899307132
+    }
+  },
+  "timing_scope": "Same-process shared kernel choices; alternating path order, loading/capture/warmup excluded; generation includes ODE+VAE with stored captions",
+  "memory_scope": "Both paths and graph buffers coexist; use separate-process records for per-path memory",
+  "passed": true,
+  "forward_speedup": 2.51367289514659,
+  "sampling_speedup": 2.4203169035596623,
+  "checkpoint_sha256": "27639fa796cc15c9157793670f84875ffd1e1ef4cf8c5fdec8879b1b8b20aabb",
+  "checkpoint": "coco_90000_ema.pt",
+  "caption_features_sha256": "54cc790bf7d344526ede971e859538c06d4ab7ba5513fe5f815a0a588263a7dc",
+  "source_sha256": {
+    "model_hierarchy_hybrid.py": "6a37a3cab40841d2f85a2d348d6e90e7ae7f1acc6bdaba37399524c705b6c574",
+    "moh_cuda/coco_bf16_inference.py": "9c44324b9fb8b092160e0c9a062cc48f573427cb906ae5030a378f20a852ccd0",
+    "scripts/benchmark_coco.py": "d023b02ba3b03b705ee42cfcf651ecab6559b8ae55c63e656550e000d6606967"
+  },
+  "timing_environment": "GPU 0 alone after both FID jobs exited; same process and alternating path order"
+}

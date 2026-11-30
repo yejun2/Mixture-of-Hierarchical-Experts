@@ -1,0 +1,42 @@
+{
+  "celebahq": {
+    "historical_fid": 7.991929054260254,
+    "step": 120000,
+    "real_images": 4992,
+    "fake_images": 4992,
+    "parameters": 129017751,
+    "checkpoint_available": true,
+    "source_checkpoint_sha256": "2a412d4850c591150019057abca5b18f9d2d56fd2758cd3e6ec6f5298a67843f",
+    "recorded_run": "w8qcv5l0",
+    "historical_counts_scope": "Logged local counters after synchronized metric compute",
+    "historical_world_size": 4,
+    "historical_effective_real_observations": 19968,
+    "historical_effective_fake_observations": 19968,
+    "historical_unique_fake_images": 4992,
+    "historical_fake_repetition": 4,
+    "historical_rng_state_available": false
+  },
+  "coco": {
+    "historical_fid": 20.004629135131836,
+    "step": 90000,
+    "real_images": 4992,
+    "fake_images": 4992,
+    "parameters": 237832653,
+    "checkpoint_available": true,
+    "exact_training_source_available": false,
+    "configuration_source": "Recovered private training backup; model/train/optim/ODE/SDE sections checked",
+    "recorded_run": "azji11no",
+    "recovered_model_source_available": true,
+    "source_checkpoint_sha256": "6eb2d19e099a7012696e0c8292902ed9957dbb0b3f580299b3d16af82c70904d",
+    "public_ema_sha256": "27639fa796cc15c9157793670f84875ffd1e1ef4cf8c5fdec8879b1b8b20aabb",
+    "historical_counts_scope": "Logged local counters after synchronized metric compute",
+    "historical_world_size": 4,
+    "historical_effective_real_observations": 19968,
+    "historical_effective_fake_observations": 19968,
+    "historical_unique_fake_images": 4992,
+    "historical_fake_repetition": 4,
+    "historical_rng_state_available": false,
+    "recovered_training_entry_point_available": true,
+    "historical_source_scope": "Recovered model/trainer/Hydra snapshot; complete historical dependency tree unavailable"
+  }
+}

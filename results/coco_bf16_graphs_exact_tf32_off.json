@@ -1,0 +1,1188 @@
+{
+  "checkpoint": "checkpoints/coco_90000_ema.pt",
+  "weights": "ema",
+  "amp": "bf16",
+  "batch_size": 1,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.4.1+cu124",
+  "allow_tf32": false,
+  "cudnn_benchmark": true,
+  "has_text": true,
+  "caption_features_sha256": "54cc790bf7d344526ede971e859538c06d4ab7ba5513fe5f815a0a588263a7dc",
+  "criterion": "torch.equal; no relaxed tolerance",
+  "source_sha256": {
+    "model_hierarchy_hybrid.py": "6a37a3cab40841d2f85a2d348d6e90e7ae7f1acc6bdaba37399524c705b6c574",
+    "moh_cuda/__init__.py": "2ff873ea77a7ea1d2d62cc94036637be896edacc3a5e880d3d9a8d66c437c959",
+    "moh_cuda/batch1_graphs.py": "617da4c836be80eb2251d80669a2973f35d0e201e2308d6674cb45a634608874",
+    "moh_cuda/bf16_inference.py": "5d9d442867f715415bd7039556a3912607249f39aa2c9191c13f25268d2257cb",
+    "moh_cuda/coco_bf16_inference.py": "9c44324b9fb8b092160e0c9a062cc48f573427cb906ae5030a378f20a852ccd0",
+    "moh_cuda/dynamic_decoder.py": "fbc81c3cddf0d5f8ef847d2b2c489104b0379efd4ec067254a00536330e810d9",
+    "moh_cuda/fused_groupnorm_gelu.py": "119cd01920ba3a55fa32c410a54bbe461912647df9c60f467dbd454fa09d0c3e"
+  },
+  "forward": [
+    {
+      "seed": 0,
+      "t": 0.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 0,
+      "t": 0.25,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 0,
+      "t": 0.29428574442863464,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 0,
+      "t": 0.5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 0,
+      "t": 0.75,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 0,
+      "t": 1.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 1,
+      "t": 0.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 1,
+      "t": 0.25,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 1,
+      "t": 0.29428574442863464,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 1,
+      "t": 0.5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 1,
+      "t": 0.75,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 1,
+      "t": 1.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 2,
+      "t": 0.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 2
+      }
+    },
+    {
+      "seed": 2,
+      "t": 0.25,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 2
+      }
+    },
+    {
+      "seed": 2,
+      "t": 0.29428574442863464,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 2,
+      "t": 0.5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 2,
+      "t": 0.75,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 2,
+      "t": 1.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 3,
+      "t": 0.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 0,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 0
+      }
+    },
+    {
+      "seed": 3,
+      "t": 0.25,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 3,
+      "t": 0.29428574442863464,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 3,
+      "t": 0.5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 3,
+      "t": 0.75,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 3,
+      "t": 1.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 4,
+      "t": 0.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 2
+      }
+    },
+    {
+      "seed": 4,
+      "t": 0.25,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 2
+      }
+    },
+    {
+      "seed": 4,
+      "t": 0.29428574442863464,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 2
+      }
+    },
+    {
+      "seed": 4,
+      "t": 0.5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 4,
+      "t": 0.75,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 4,
+      "t": 1.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 5,
+      "t": 0.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 2
+      }
+    },
+    {
+      "seed": 5,
+      "t": 0.25,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 2
+      }
+    },
+    {
+      "seed": 5,
+      "t": 0.29428574442863464,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 2
+      }
+    },
+    {
+      "seed": 5,
+      "t": 0.5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 5,
+      "t": 0.75,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 5,
+      "t": 1.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 6,
+      "t": 0.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 6,
+      "t": 0.25,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 6,
+      "t": 0.29428574442863464,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 6,
+      "t": 0.5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 6,
+      "t": 0.75,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 6,
+      "t": 1.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 7,
+      "t": 0.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 0,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 0
+      }
+    },
+    {
+      "seed": 7,
+      "t": 0.25,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 2
+      }
+    },
+    {
+      "seed": 7,
+      "t": 0.29428574442863464,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 7,
+      "t": 0.5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 2,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 2,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 7,
+      "t": 0.75,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 0,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 0,
+        "downsamplers.1": 1
+      }
+    },
+    {
+      "seed": 7,
+      "t": 1.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "downsamplers.0": 1,
+        "downsamplers.1": 1,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "decoder": 8,
+        "downsamplers.0": 1,
+        "downsamplers.1": 1
+      }
+    }
+  ],
+  "forced_encoder_branches": [
+    {
+      "kind": "cmr",
+      "resolution": 16,
+      "branch": 0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 16,
+      "branch": 1,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 16,
+      "branch": 2,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 8,
+      "branch": 0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 8,
+      "branch": 1,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 8,
+      "branch": 2,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    }
+  ],
+  "forced_decoder_routes": [
+    {
+      "route": 8,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    }
+  ],
+  "sampling": [
+    {
+      "seed": 0,
+      "nfe": {
+        "baseline": 74,
+        "accelerated": 74
+      },
+      "latent": {
+        "equal": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "trajectory": {
+        "cases": 74,
+        "equal": true,
+        "max_abs": 0.0,
+        "route_match": true
+      },
+      "release_pixels_equal": true,
+      "image_float": {
+        "equal": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "image_uint8_equal": true
+    },
+    {
+      "seed": 1,
+      "nfe": {
+        "baseline": 74,
+        "accelerated": 74
+      },
+      "latent": {
+        "equal": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "trajectory": {
+        "cases": 74,
+        "equal": true,
+        "max_abs": 0.0,
+        "route_match": true
+      },
+      "release_pixels_equal": true,
+      "image_float": {
+        "equal": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "image_uint8_equal": true
+    },
+    {
+      "seed": 2,
+      "nfe": {
+        "baseline": 62,
+        "accelerated": 62
+      },
+      "latent": {
+        "equal": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "trajectory": {
+        "cases": 62,
+        "equal": true,
+        "max_abs": 0.0,
+        "route_match": true
+      },
+      "release_pixels_equal": true,
+      "image_float": {
+        "equal": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "image_uint8_equal": true
+    },
+    {
+      "seed": 3,
+      "nfe": {
+        "baseline": 74,
+        "accelerated": 74
+      },
+      "latent": {
+        "equal": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "trajectory": {
+        "cases": 74,
+        "equal": true,
+        "max_abs": 0.0,
+        "route_match": true
+      },
+      "release_pixels_equal": true,
+      "image_float": {
+        "equal": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "image_uint8_equal": true
+    }
+  ],
+  "memory_after_capture_mib": {
+    "allocated": 946.3251953125,
+    "reserved": 1092.0
+  },
+  "returned_output_retains_storage": true,
+  "changing_captions": [
+    {
+      "caption_index": 0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "caption_index": 1,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "caption_index": 2,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "caption_index": 3,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "caption_index": 4,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "caption_index": 5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "caption_index": 6,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "caption_index": 7,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "caption_index": 0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    }
+  ],
+  "caption_changes_output": true,
+  "restored_caption_restores_output": true,
+  "invalid_captions_rejected": true,
+  "checkpoint_unchanged": true,
+  "passed": true,
+  "validation_date": "2026-11-30",
+  "scope": "Same-process BF16 native versus segmented CUDA graphs; not FP32 versus BF16"
+}

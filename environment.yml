@@ -1,0 +1,16 @@
+name: moh
+channels:
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - setuptools
+  - wheel
+  - cuda-toolkit=12.4
+  - gcc_linux-64=11
+  - gxx_linux-64=11
+  - cmake
+  - pip:
+      - -r requirements.txt

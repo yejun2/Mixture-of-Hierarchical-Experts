@@ -1,0 +1,422 @@
+{
+  "checkpoint": "checkpoints/celebahq_120000_ema.pt",
+  "weights": "ema",
+  "amp": "bf16",
+  "batch_size": 1,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.4.1+cu124",
+  "allow_tf32": true,
+  "cudnn_benchmark": true,
+  "has_text": false,
+  "caption_features_sha256": null,
+  "criterion": "torch.equal; no relaxed tolerance",
+  "source_sha256": {
+    "model_hierarchy_hybrid.py": "6a37a3cab40841d2f85a2d348d6e90e7ae7f1acc6bdaba37399524c705b6c574",
+    "moh_cuda/__init__.py": "2ff873ea77a7ea1d2d62cc94036637be896edacc3a5e880d3d9a8d66c437c959",
+    "moh_cuda/batch1_graphs.py": "617da4c836be80eb2251d80669a2973f35d0e201e2308d6674cb45a634608874",
+    "moh_cuda/bf16_inference.py": "5d9d442867f715415bd7039556a3912607249f39aa2c9191c13f25268d2257cb",
+    "moh_cuda/coco_bf16_inference.py": "9c44324b9fb8b092160e0c9a062cc48f573427cb906ae5030a378f20a852ccd0",
+    "moh_cuda/dynamic_decoder.py": "fbc81c3cddf0d5f8ef847d2b2c489104b0379efd4ec067254a00536330e810d9",
+    "moh_cuda/fused_groupnorm_gelu.py": "119cd01920ba3a55fa32c410a54bbe461912647df9c60f467dbd454fa09d0c3e"
+  },
+  "forward": [
+    {
+      "seed": 0,
+      "t": 0.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 2,
+        "bottleneck_processor": 1,
+        "decoder": 16
+      },
+      "baseline_routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 2,
+        "bottleneck_processor": 1,
+        "decoder": 16
+      }
+    },
+    {
+      "seed": 0,
+      "t": 0.29428574442863464,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 2,
+        "bottleneck_processor": 2,
+        "decoder": 16
+      },
+      "baseline_routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 2,
+        "bottleneck_processor": 2,
+        "decoder": 16
+      }
+    },
+    {
+      "seed": 0,
+      "t": 0.5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 1,
+        "bottleneck_processor": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 1,
+        "bottleneck_processor": 2,
+        "decoder": 8
+      }
+    },
+    {
+      "seed": 0,
+      "t": 1.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 1,
+        "bottleneck_processor": 2,
+        "decoder": 16
+      },
+      "baseline_routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 1,
+        "bottleneck_processor": 2,
+        "decoder": 16
+      }
+    },
+    {
+      "seed": 1,
+      "t": 0.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 2,
+        "bottleneck_processor": 1,
+        "decoder": 16
+      },
+      "baseline_routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 2,
+        "bottleneck_processor": 1,
+        "decoder": 16
+      }
+    },
+    {
+      "seed": 1,
+      "t": 0.29428574442863464,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 2,
+        "bottleneck_processor": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 2,
+        "bottleneck_processor": 2,
+        "decoder": 8
+      }
+    },
+    {
+      "seed": 1,
+      "t": 0.5,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 1,
+        "bottleneck_processor": 2,
+        "decoder": 8
+      },
+      "baseline_routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 1,
+        "bottleneck_processor": 2,
+        "decoder": 8
+      }
+    },
+    {
+      "seed": 1,
+      "t": 1.0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "route_match": true,
+      "routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 1,
+        "bottleneck_processor": 1,
+        "decoder": 16
+      },
+      "baseline_routes": {
+        "highres_processor": 2,
+        "downsamplers.0": 2,
+        "encoder_processors.16": 2,
+        "downsamplers.1": 1,
+        "bottleneck_processor": 1,
+        "decoder": 16
+      }
+    }
+  ],
+  "forced_encoder_branches": [
+    {
+      "kind": "edr",
+      "resolution": 32,
+      "branch": 0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "edr",
+      "resolution": 32,
+      "branch": 1,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "edr",
+      "resolution": 32,
+      "branch": 2,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 16,
+      "branch": 0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 16,
+      "branch": 1,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 16,
+      "branch": 2,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "edr",
+      "resolution": 16,
+      "branch": 0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "edr",
+      "resolution": 16,
+      "branch": 1,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "edr",
+      "resolution": 16,
+      "branch": 2,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 8,
+      "branch": 0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 8,
+      "branch": 1,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "cmr",
+      "resolution": 8,
+      "branch": 2,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "edr",
+      "resolution": 8,
+      "branch": 0,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "edr",
+      "resolution": 8,
+      "branch": 1,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "kind": "edr",
+      "resolution": 8,
+      "branch": 2,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    }
+  ],
+  "forced_decoder_routes": [
+    {
+      "route": 8,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "route": 16,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    },
+    {
+      "route": 32,
+      "equal": true,
+      "finite": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0
+    }
+  ],
+  "sampling": [
+    {
+      "seed": 0,
+      "nfe": {
+        "baseline": 74,
+        "accelerated": 74
+      },
+      "latent": {
+        "equal": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "trajectory": {
+        "cases": 74,
+        "equal": true,
+        "max_abs": 0.0,
+        "route_match": true
+      },
+      "release_pixels_equal": true,
+      "image_float": {
+        "equal": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "image_uint8_equal": true
+    }
+  ],
+  "memory_after_capture_mib": {
+    "allocated": 515.11669921875,
+    "reserved": 626.0
+  },
+  "returned_output_retains_storage": true,
+  "checkpoint_unchanged": true,
+  "passed": true,
+  "validation_date": "2026-11-30",
+  "scope": "Same-process BF16 native versus segmented CUDA graphs; not FP32 versus BF16"
+}

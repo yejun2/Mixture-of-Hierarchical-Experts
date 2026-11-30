@@ -1,0 +1,84 @@
+{
+  "checkpoint": "coco_90000_ema.pt",
+  "checkpoint_sha256": "27639fa796cc15c9157793670f84875ffd1e1ef4cf8c5fdec8879b1b8b20aabb",
+  "path": "baseline",
+  "amp": "bf16",
+  "allow_tf32": true,
+  "torch": "2.4.1+cu124",
+  "gpu": "NVIDIA RTX A6000",
+  "batch_size": 1,
+  "warmup": 30,
+  "iters": 100,
+  "seed": 0,
+  "caption_features_sha256": "54cc790bf7d344526ede971e859538c06d4ab7ba5513fe5f815a0a588263a7dc",
+  "forward_input": "seeded noise, t=0.5, first stored caption",
+  "forward_cuda_event_ms": {
+    "mean": 49.73244205474853,
+    "median": 49.704959869384766,
+    "min": 48.92262268066406,
+    "max": 50.674686431884766
+  },
+  "forward_wall_ms": {
+    "mean": 49.752095602452755,
+    "median": 49.724276177585125,
+    "min": 48.942810855805874,
+    "max": 50.694070756435394
+  },
+  "denoiser_evaluations_per_second": 20.10759895721868,
+  "forward_output_sha256": "f4f5591ffb32dc06c2f85ac10e5d9ca96b755f2420d2f69c844dffb8e8cfb96f",
+  "denoiser_memory": {
+    "peak_allocated_mib": 991.27880859375,
+    "peak_reserved_mib": 1020.0
+  },
+  "forward_output_dtype": "torch.bfloat16",
+  "weight_dtypes": [
+    "torch.float32"
+  ],
+  "sampling_scope": "batch-one ODE + FP32 VAE, precomputed captions; excludes loading/capture/warmup",
+  "sampling_seconds": {
+    "mean": 3.9466619368176907,
+    "median": 3.9587369496002793,
+    "min": 3.478102672845125,
+    "max": 4.391071175225079
+  },
+  "sampling": [
+    {
+      "seed": 0,
+      "caption_index": 0,
+      "nfe": 68,
+      "seconds": 3.478102672845125,
+      "latent_sha256": "69e51fd0da68b1453697f2aed71053a8f8573c9c9ac27b991005df94d3843f58",
+      "pixels_sha256": "154b7a0439b75dd5e4f25028670cdcb6c9692b89da13920765380ac970e27520"
+    },
+    {
+      "seed": 1,
+      "caption_index": 1,
+      "nfe": 86,
+      "seconds": 4.391071175225079,
+      "latent_sha256": "614de4100f1a5d60ef3deb7ec26688fbc1500bc5a9f62cbcf69afeda139df53a",
+      "pixels_sha256": "0b7749533cd9cd57b290c0f1b44fd507bf524f9dca401ee5888593e93f922d66"
+    },
+    {
+      "seed": 2,
+      "caption_index": 2,
+      "nfe": 80,
+      "seconds": 4.114319687709212,
+      "latent_sha256": "d0d37ec460e5fcee1f2e402081b45d19e910fca0dbf667d287dbc74584357045",
+      "pixels_sha256": "ac1035830dcb7bc6e791f7bfe9e334537ef3e710c3688fefd3ec817be751f1ce"
+    },
+    {
+      "seed": 3,
+      "caption_index": 3,
+      "nfe": 74,
+      "seconds": 3.8031542114913464,
+      "latent_sha256": "64778db1c3b9999b73432b09edaa9a296285cf9c69581ac1c09e0319124229e4",
+      "pixels_sha256": "a3049fe72dd5beefa4e6a2b7f7a58121602f3b2e1c73fb149df96cef3937a80d"
+    }
+  ],
+  "source_sha256": {
+    "model_hierarchy_hybrid.py": "6a37a3cab40841d2f85a2d348d6e90e7ae7f1acc6bdaba37399524c705b6c574",
+    "moh_cuda/coco_bf16_inference.py": "9c44324b9fb8b092160e0c9a062cc48f573427cb906ae5030a378f20a852ccd0",
+    "scripts/benchmark_coco.py": "d023b02ba3b03b705ee42cfcf651ecab6559b8ae55c63e656550e000d6606967"
+  },
+  "timing_environment": "GPU 0 alone after both FID jobs exited; fresh process per path"
+}

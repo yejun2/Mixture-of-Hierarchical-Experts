@@ -1,0 +1,27 @@
+{
+  "torch": "2.4.1+cu124",
+  "gpu": "NVIDIA RTX A6000",
+  "shared_current_dependencies": true,
+  "cases": [
+    {
+      "amp": "fp32",
+      "tf32": true,
+      "batch": 2,
+      "input": "real stored COCO caption features",
+      "compared_ode_calls": 62,
+      "all_denoiser_outputs_bitwise_equal": true,
+      "final_latents_bitwise_equal": true,
+      "decoded_pixels_bitwise_equal": true
+    },
+    {
+      "amp": "bf16",
+      "tf32": true,
+      "batch": 2,
+      "input": "real stored COCO caption features",
+      "compared_ode_calls": 74,
+      "all_denoiser_outputs_bitwise_equal": true,
+      "final_latents_bitwise_equal": true,
+      "decoded_pixels_bitwise_equal": true
+    }
+  ]
+}

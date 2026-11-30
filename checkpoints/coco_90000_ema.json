@@ -1,0 +1,29 @@
+{
+  "source_sha256": "6eb2d19e099a7012696e0c8292902ed9957dbb0b3f580299b3d16af82c70904d",
+  "train_steps": 90000,
+  "tensor_entries": 934,
+  "weight_bytes": 951330612,
+  "inference": {
+    "dataset": "coco",
+    "precision": "fp32",
+    "latent_scale": 0.18215,
+    "vae": {
+      "model_id": "runwayml/stable-diffusion-v1-5",
+      "subfolder": "vae",
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+    },
+    "text_encoder": {
+      "model_id": "runwayml/stable-diffusion-v1-5",
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+    }
+  },
+  "historical_fid": 20.004629135131836,
+  "historical_fid_remeasured": false,
+  "historical_real_images": 4992,
+  "historical_fake_images": 4992,
+  "filename": "coco_90000_ema.pt",
+  "sha256": "27639fa796cc15c9157793670f84875ffd1e1ef4cf8c5fdec8879b1b8b20aabb",
+  "bytes": 951646348,
+  "all_ema_tensors_bitwise_equal": true,
+  "config_sha256": "c7a312e91da38e184b0e2c3c140e13d3721398a8992c7a73db8644a131e85033"
+}

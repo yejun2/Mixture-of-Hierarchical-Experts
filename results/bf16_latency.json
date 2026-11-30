@@ -1,0 +1,67 @@
+{
+  "amp": "bf16",
+  "batch_size": 1,
+  "bf16_batch1_graphs": true,
+  "buffer_bytes": 20,
+  "buffer_mb": 1.9073486328125e-05,
+  "buffers": 5,
+  "checkpoint": "checkpoints/celebahq_120000_ema.pt",
+  "compression_router_batch1_fast_path": false,
+  "cuda_graph_captured_routes": [
+    8,
+    16,
+    32
+  ],
+  "cuda_graph_encoder_branches": 15,
+  "cuda_graph_encoder_depth_routes": false,
+  "cuda_graph_encoder_depth_stages": [],
+  "cuda_graph_encoder_segments": 5,
+  "device": "cuda",
+  "encoder_depth_batch1_fast_path": false,
+  "fused_groupnorm_gelu": false,
+  "gpu_name": "NVIDIA RTX A6000",
+  "input_shape": [
+    1,
+    4,
+    32,
+    32
+  ],
+  "iters": 100,
+  "max_ms": 15.916031837463379,
+  "mean_ms": 15.432006416320801,
+  "median_ms": 15.382528305053711,
+  "memory_after_timed_loop": {
+    "cuda_allocated_mb": 515.05908203125,
+    "cuda_forward_extra_peak_allocated_mb": 0.0,
+    "cuda_forward_extra_peak_reserved_mb": 0.0,
+    "cuda_max_allocated_mb": 515.05908203125,
+    "cuda_max_reserved_mb": 626.0,
+    "cuda_reserved_mb": 626.0
+  },
+  "memory_before_timed_loop": {
+    "cuda_allocated_mb": 515.05908203125,
+    "cuda_max_allocated_mb": 515.05908203125,
+    "cuda_max_reserved_mb": 626.0,
+    "cuda_reserved_mb": 626.0
+  },
+  "min_ms": 15.353856086730957,
+  "mode": "forward",
+  "model": "hierarchy_hybrid_local_v2",
+  "model_memory_after_load": {
+    "cuda_allocated_mb": 496.1044921875,
+    "cuda_max_allocated_mb": 496.1044921875,
+    "cuda_max_reserved_mb": 524.0,
+    "cuda_reserved_mb": 524.0
+  },
+  "num_steps": null,
+  "p90_ms": 15.536537647247314,
+  "p95_ms": 15.707545948028564,
+  "param_bytes": 516071004,
+  "param_mb": 492.1636619567871,
+  "params": 129017751,
+  "per_sample_mean_ms": 15.432006416320801,
+  "runtime_stats_enabled": false,
+  "sample_mode": null,
+  "throughput_samples_per_sec": 64.80038777993286,
+  "weights": "ema"
+}

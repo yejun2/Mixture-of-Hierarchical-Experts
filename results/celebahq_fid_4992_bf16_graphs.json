@@ -1,0 +1,72 @@
+{
+  "dataset": "celebahq",
+  "checkpoint": "celebahq_120000_ema.pt",
+  "checkpoint_sha256": "0c1d625b9267dbebdf3cb2fdc88f0f3f24354978dad7620480513b060e5bf717",
+  "amp": "bf16",
+  "allow_tf32": true,
+  "world_size": 4,
+  "batch_per_gpu": 1,
+  "seed": 0,
+  "torch": "2.4.1+cu124",
+  "gpu": "NVIDIA RTX A6000",
+  "path": "bf16-graphs",
+  "real_selection": "deterministic prefix of sorted training-shard latents, decoded in FP32",
+  "noise": "per-image CPU generator seeded with seed + global index",
+  "fid_balanced": 10.208756446838379,
+  "balanced_counts": {
+    "real": 4992,
+    "fake": 4992
+  },
+  "fid_more_real": 7.998013973236084,
+  "more_real_counts": {
+    "real": 19968,
+    "fake": 4992
+  },
+  "fid_legacy_duplicate_fake": 7.998673915863037,
+  "legacy_effective_counts": {
+    "real": 19968,
+    "fake": 19968
+  },
+  "historical_fid": 7.991929054260254,
+  "historical_rng_state_available": false,
+  "elapsed_seconds": 2264.8098320774734,
+  "verified_moment_counts": {
+    "first_real": 4992,
+    "all_real": 19968,
+    "fake": 4992
+  },
+  "fid_stats_sha256": "7e5fc2be0859ed1a7c1525a926c1e2d7fa7e81cb18aadbb0726465565482055d",
+  "solver": {
+    "method": "dopri5",
+    "atol": 1e-06,
+    "rtol": 0.001,
+    "output_times": 250,
+    "historical_trainer_output_times": 50
+  },
+  "provenance": {
+    "dataset": "celebahq",
+    "script": "scripts/reproduce_celebahq.py",
+    "script_sha256": "c511a3074e4b6f94cd020c5eb12c3ba04d559ec086b31a05baf3ad342940dc3c",
+    "model_sha256": "6a37a3cab40841d2f85a2d348d6e90e7ae7f1acc6bdaba37399524c705b6c574",
+    "cuda_visible_devices": "0,1,2,3",
+    "world_size": 4,
+    "samples": 4992,
+    "real_samples": 19968,
+    "batch_per_gpu": 1,
+    "amp": "bf16",
+    "path": "bf16-graphs",
+    "allow_tf32": true,
+    "seed": 0,
+    "historical_precision": "fp32",
+    "original_rng_state_available": false
+  },
+  "input_records_sha256": {
+    "real_inputs_rank0.json": "29f29219dcced56e37430306c9e22f4975f24ca39a9281c183dc2628343205c5",
+    "real_inputs_rank1.json": "369d45c04e67259eb8aa0f22db638384e1338c5e214a991001234217cdf3e066",
+    "real_inputs_rank2.json": "d0007657655d769a53d5f4d25565e60b3f0e548bb43fd1dd965aa79dff919a6d",
+    "real_inputs_rank3.json": "3d58faf1584f6b0335eb4fd5fe545b5376ecfdb80b50fd59b75deeef40cda7a1"
+  },
+  "unique_generated_pngs_verified": 4992,
+  "evaluation_scope": "Fixed-seed reevaluation; historical training RNG and exact image list unavailable",
+  "timing_scope": "Jobs shared GPUs during portions of evaluation; elapsed time is not a latency benchmark"
+}

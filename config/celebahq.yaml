@@ -1,0 +1,189 @@
+data:
+  name: facehq_1024
+  train_steps: 600000
+  sample_vis_n: 1
+  video_frames: 0
+  batch_size: 16
+  image_size: 256
+  num_classes: -1
+  sample_fid_n: 5000
+  sample_fid_every: 10000
+  sample_fid_bs: 4
+  tar_base: ${oc.env:MOH_DATA_ROOT,./data/celebahq}
+  val_batch_size: 16
+  num_workers: 7
+  val_num_workers: 4
+  multinode: true
+  train:
+    shards: train-{000000..000029}.tar
+    image_key: image.png
+    rename:
+      image: image.png
+      latent: latent.npy
+  validation:
+    shards: train-{000000..000029}.tar
+    image_key: image.png
+    rename:
+      image: image.png
+      latent: latent.npy
+  latent_only: true
+train:
+  path_type: Linear
+  prediction: velocity
+  loss_weight: null
+  sample_eps: null
+  train_eps: null
+model:
+  name: hierarchy_hybrid_local_v2
+  target: model_hierarchy_hybrid.HierarchicalMambaHybrid
+  params:
+    img_dim: 32
+    in_channels: 4
+    out_channels: 4
+    patch_size: 1
+    embed_dim: 256
+    scan_type: v2
+    use_pe: 2
+    hierarchy_window_size: 2
+    hierarchy_stride: 2
+    first_layer_stride: 2
+    hierarchy_stage_depth: 3
+    hierarchy_max_stages: null
+    hierarchy_allow_partial: false
+    context_compress_type: mean
+    share_stage_processor: false
+    hierarchical_output_mode: prediction
+    use_multiscale_fusion_head: true
+    fusion_mode: gated_sum
+    fusion_selected_stages: 32,16
+    fusion_anchor_resolution: 8
+    decoder_anchor_resolution: 8
+    fusion_stage_dim: 320
+    fusion_stage_dim_overrides: 16:448,32:512
+    fusion_gate_type: stage_timestep
+    fusion_pos_embed_type: anchor_shared
+    fusion_block_depth: 4
+    fusion_stage_depth_overrides: 16:4,32:6
+    fusion_channel_gate_stages: 16,32
+    fusion_use_spatial_gate: false
+    fusion_conv_depth: 1
+    fusion_pre_mamba_conv_depth: 1
+    fusion_post_mamba_conv_depth: 1
+    anchor_builder_depth: 3
+    fusion_prediction_head_type: anchor_conv_upsample
+    fusion_logging_verbose: true
+    highres_stage_depth: 4
+    bottleneck_stage_depth: 4
+    downsample_use_premix: true
+    downsample_premix_depth: 1
+    downsample_conv_type: standard
+    highres_local_conv_depth: 3
+    highres_local_conv_type: standard
+    prediction_head_conv_depth: 3
+    prediction_head_conv_type: standard
+    final_skip_refiner_depth: 3
+    final_skip_refiner_conv_type: standard
+    final_skip_refiner_use_channel_gate: true
+    final_skip_refiner_use_spatial_gate: false
+    use_factorized_top4_router: false
+    routed_stage_resolutions: 32,16,8
+    routed_stage_count: 3
+    include_anchor_in_stage_router: true
+    stage_router_top_k: 3
+    stage_router_weight_floor: 0.0
+    stage_router_max_weight: 2.0
+    stage_router_weight_mode: equal_selection
+    use_mamba_size_router: false
+    mamba_size_router_stages: auto
+    mamba_size_presets: light:1:0.75,base:2:1.0,context:3:1.0
+    encoder_mamba_size_presets: light:1:0.75,base:2:1.0,context:3:1.25
+    fusion_mamba_size_presets: base:2:1.0,deep:4:1.25,xdeep:6:1.5
+    mamba_size_router_weight_mode: selection
+    use_compression_router: true
+    compression_router_stages: 16,8
+    use_aux_4x4_context: false
+    aux_4x4_inject_target: decoder_anchor
+    aux_4x4_context_resolution: 4
+    aux_4x4_target_resolution: auto
+    aux_4x4_prepool_depth: 1
+    aux_4x4_context_depth: 1
+    aux_4x4_fusion_depth: 1
+    aux_4x4_conv_type: standard
+    aux_4x4_upsample_mode: bilinear
+    aux_4x4_use_timestep_gate: true
+    aux_4x4_residual_scale_multiplier: 1.0
+    stage_scan_type_overrides: ''
+    local_mamba_stage_resolutions: ''
+    local_mamba_window_size_overrides: ''
+    local_mamba_shift_resolutions: ''
+    encoder_mamba_size_preset_overrides: ''
+    fusion_mamba_size_preset_overrides: ''
+    mamba_size_router_top_k: 1
+    use_integrated_router_controller: true
+    integrated_controller_stage_top_k: 3
+    integrated_controller_hidden_dim: auto
+    integrated_controller_use_channel_gate: false
+    integrated_controller_channel_gate_scale: 0.1
+    integrated_controller_stage_select_mode: adaptive
+    integrated_controller_stage_select_threshold: 0.5
+    integrated_controller_stage_select_threshold_margin: 0.0
+    integrated_controller_stage_select_warmup_steps: 0
+    integrated_controller_stage_select_warmup_min_selected: 0
+    integrated_controller_stage_select_warmup_threshold_margin: 0.0
+    integrated_controller_stage_min_selected: 2
+    integrated_controller_stage_balance_mode: batch
+    integrated_controller_stage_use_scale_prior_context: true
+    use_dynamic_bottleneck: true
+    dynamic_bottleneck_candidate_stages: 32,16,8
+    use_checkpoint: false
+optim:
+  lr: 0.0001
+  wd: 0
+ode:
+  sampling_method: dopri5
+  num_sampling_steps: 250
+  atol: 1.0e-06
+  rtol: 0.001
+  reverse: false
+  likelihood: false
+sde:
+  sampling_method: Euler
+  num_sampling_steps: 250
+  diffusion_form: sigma
+  diffusion_norm: 1.0
+  last_step: Mean
+  last_step_size: 0.04
+global_seed: 0
+ckpt_every: 10000
+log_every: 100
+sample_every: 10000
+max_grad_norm: 2.0
+gradient_accumulation_steps: 1
+ema_rate: 0.9999
+is_latent: true
+use_latent: true
+likelihood: false
+vae: ema
+cfg_scale: 1.0
+mixed_precision: bf16
+ckpt: null
+use_wandb: false
+allow_tf32: false
+metrics:
+- fid
+note: moh_celebahq
+timestamp: moh_celebahq
+sample_mode: ODE
+sample_dir: samples
+offline_sample_local_bs: 1
+num_fid_samples: 4992
+sample_debug: false
+wandb:
+  entity: null
+  project: MoH
+  log_media: false
+hydra:
+  run:
+    dir: outputs/${hydra.job.name}/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    name: moh_celebahq

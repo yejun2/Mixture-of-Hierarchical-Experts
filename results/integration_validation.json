@@ -1,0 +1,432 @@
+{
+  "validated_at_utc": "2026-11-29T15:40:12.062568+00:00",
+  "cuda_visible_devices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.4.1+cu124",
+  "configuration_sections_equal_to_recovered_coco": {
+    "model": true,
+    "train": true,
+    "optim": true,
+    "ode": true,
+    "sde": true
+  },
+  "source_model_unchanged": true,
+  "original_integrity": {
+    "staging": {
+      "checked_files": 83,
+      "changed": [],
+      "missing": []
+    },
+    "research": {
+      "checked_files": 83,
+      "changed": [],
+      "missing": []
+    },
+    "release_computation_core": {
+      "checked_files": 65,
+      "changed": []
+    },
+    "coco_backup": {
+      "checked_files": 7,
+      "changed": []
+    }
+  },
+  "coco_ema_export": {
+    "state_entries": 934,
+    "all_tensors_and_dtypes_bitwise_equal_to_source": true,
+    "manifest": "checkpoints/coco_90000_ema.json"
+  },
+  "coco_recovered_source_forward": {
+    "cases": 48,
+    "all_bitwise_equal": true,
+    "precision": [
+      "fp32",
+      "bf16"
+    ],
+    "tf32": [
+      false,
+      true
+    ]
+  },
+  "coco_ode": {
+    "torch": "2.4.1+cu124",
+    "gpu": "NVIDIA RTX A6000",
+    "shared_current_dependencies": true,
+    "cases": [
+      {
+        "amp": "fp32",
+        "tf32": true,
+        "batch": 2,
+        "input": "real stored COCO caption features",
+        "compared_ode_calls": 62,
+        "all_denoiser_outputs_bitwise_equal": true,
+        "final_latents_bitwise_equal": true,
+        "decoded_pixels_bitwise_equal": true
+      },
+      {
+        "amp": "bf16",
+        "tf32": true,
+        "batch": 2,
+        "input": "real stored COCO caption features",
+        "compared_ode_calls": 74,
+        "all_denoiser_outputs_bitwise_equal": true,
+        "final_latents_bitwise_equal": true,
+        "decoded_pixels_bitwise_equal": true
+      }
+    ]
+  },
+  "ode_output_grid_50_vs_250": [
+    {
+      "dataset": "coco",
+      "amp": "fp32",
+      "path": "baseline",
+      "allow_tf32": true,
+      "batch": 2,
+      "nfe_50": 56,
+      "nfe_250": 56,
+      "all_denoiser_times_and_outputs_bitwise_equal": true,
+      "final_latents_bitwise_equal": true
+    },
+    {
+      "dataset": "celebahq",
+      "amp": "bf16",
+      "path": "bf16-graphs",
+      "allow_tf32": true,
+      "batch": 1,
+      "nfe_50": 62,
+      "nfe_250": 62,
+      "all_denoiser_times_and_outputs_bitwise_equal": true,
+      "final_latents_bitwise_equal": true
+    }
+  ],
+  "celeb_bf16_graph_regression": {
+    "tf32_off_passed": true,
+    "tf32_on_passed": true,
+    "records": [
+      "results/celeb_bf16_integration.json",
+      "results/celeb_bf16_integration_tf32.json"
+    ]
+  },
+  "public_cli": {
+    "celeb_bf16_graph_images": 1,
+    "coco_fp32_prompt_images": 2,
+    "coco_bf16_prompt_images": 1
+  },
+  "coco_preprocessing": {
+    "raw_layout_smoke_images": 2,
+    "encoding_precision": "fp16",
+    "stored_arrays": "float32",
+    "shard_checker_passed": true
+  },
+  "four_gpu_training": {
+    "dataset": "actual COCO training shards",
+    "steps": 2,
+    "precision": "bf16",
+    "random_initialization": true,
+    "checkpoint": {
+      "step": 2,
+      "keys": [
+        "model",
+        "ema",
+        "opt",
+        "args",
+        "train_steps",
+        "best_fid"
+      ],
+      "model_entries": 934,
+      "ema_entries": 934,
+      "all_weights_finite": true,
+      "optimizer_state_parameters": 878,
+      "optimizer_steps": [
+        2
+      ],
+      "mixed_precision": "bf16",
+      "wandb_enabled": false,
+      "ema_initialized_after_ddp_sync": true
+    },
+    "fid_counts": {
+      "real": 16,
+      "fake": 16
+    }
+  },
+  "distributed_ema_initialization": {
+    "pre_ddp": {
+      "distinct_rank_initializations": 4,
+      "hashes": [
+        "ea25dd043c9e14ce60210b4733724da540302905d8bba8e600f6996e81370c4f",
+        "4fa6fde823f509c0dd185ee11650ff20e20f0c55847de65ef58a316742caf8a8",
+        "e7aa04d6464f85c33c7e2456d04ea46d622edd14aa302c35b8207ba45d304969",
+        "9ed4069b9f32551e8fba9cbeb9adee9efa7f0dc90166578108d65607b37f40d0"
+      ]
+    },
+    "updates": [
+      {
+        "step": 1,
+        "all_rank_ema_states_equal": true,
+        "sha256": "74cc776adb41810336ec23049ab242863bbab4575b4761cf15298f44e0186a42"
+      },
+      {
+        "step": 2,
+        "all_rank_ema_states_equal": true,
+        "sha256": "8c4e4b98c6852ac2302dfab4584d44432d76b9316eb1ad49c1d4d05b6b8274e9"
+      }
+    ]
+  },
+  "four_gpu_fp32_training": {
+    "steps": 1,
+    "automatic_fid_batch_cap": true,
+    "fid_counts": {
+      "real": 16,
+      "fake": 16
+    }
+  },
+  "distributed_fid_serial_comparison": {
+    "world_size": 4,
+    "unequal_local_counts": true,
+    "global_counts": {
+      "real": 14,
+      "fake": 14
+    },
+    "absolute_fid_difference": 0.0
+  },
+  "evaluations": {
+    "coco": {
+      "amp": "fp32",
+      "allow_tf32": true,
+      "fid_balanced": 25.020647048950195,
+      "fid_more_real": 20.657182693481445,
+      "fid_legacy_duplicate_fake": 20.655698776245117
+    },
+    "celebahq": {
+      "amp": "bf16",
+      "allow_tf32": true,
+      "fid_balanced": 10.208756446838379,
+      "fid_more_real": 7.998013973236084,
+      "fid_legacy_duplicate_fake": 7.998673915863037
+    }
+  },
+  "latency_after_integration": {
+    "off": {
+      "allow_tf32": false,
+      "amp": "bf16",
+      "batch_size": 1,
+      "bf16_batch1_graphs": true,
+      "buffer_bytes": 20,
+      "buffer_mb": 1.9073486328125e-05,
+      "buffers": 5,
+      "checkpoint": "checkpoints/celebahq_120000_ema.pt",
+      "compression_router_batch1_fast_path": false,
+      "cuda_graph_captured_routes": [
+        8,
+        16,
+        32
+      ],
+      "cuda_graph_encoder_branches": 15,
+      "cuda_graph_encoder_depth_routes": false,
+      "cuda_graph_encoder_depth_stages": [],
+      "cuda_graph_encoder_segments": 5,
+      "cudnn_benchmark": true,
+      "device": "cuda",
+      "encoder_depth_batch1_fast_path": false,
+      "fused_groupnorm_gelu": false,
+      "gpu_name": "NVIDIA RTX A6000",
+      "input_shape": [
+        1,
+        4,
+        32,
+        32
+      ],
+      "iters": 100,
+      "max_ms": 15.761407852172852,
+      "mean_ms": 15.410267524719238,
+      "median_ms": 15.399935722351074,
+      "memory_after_timed_loop": {
+        "cuda_allocated_mb": 515.05908203125,
+        "cuda_forward_extra_peak_allocated_mb": 0.0,
+        "cuda_forward_extra_peak_reserved_mb": 0.0,
+        "cuda_max_allocated_mb": 515.05908203125,
+        "cuda_max_reserved_mb": 626.0,
+        "cuda_reserved_mb": 626.0
+      },
+      "memory_before_timed_loop": {
+        "cuda_allocated_mb": 515.05908203125,
+        "cuda_max_allocated_mb": 515.05908203125,
+        "cuda_max_reserved_mb": 626.0,
+        "cuda_reserved_mb": 626.0
+      },
+      "min_ms": 15.38047981262207,
+      "mode": "forward",
+      "model": "hierarchy_hybrid_local_v2",
+      "model_memory_after_load": {
+        "cuda_allocated_mb": 496.1044921875,
+        "cuda_max_allocated_mb": 496.1044921875,
+        "cuda_max_reserved_mb": 524.0,
+        "cuda_reserved_mb": 524.0
+      },
+      "num_steps": null,
+      "p90_ms": 15.423385906219483,
+      "p95_ms": 15.4665988445282,
+      "param_bytes": 516071004,
+      "param_mb": 492.1636619567871,
+      "params": 129017751,
+      "per_sample_mean_ms": 15.410267524719238,
+      "runtime_stats_enabled": false,
+      "sample_mode": null,
+      "seed": 0,
+      "throughput_samples_per_sec": 64.89180011936354,
+      "torch": "2.4.1+cu124",
+      "warmup": 30,
+      "weights": "ema"
+    },
+    "on": {
+      "allow_tf32": true,
+      "amp": "bf16",
+      "batch_size": 1,
+      "bf16_batch1_graphs": true,
+      "buffer_bytes": 20,
+      "buffer_mb": 1.9073486328125e-05,
+      "buffers": 5,
+      "checkpoint": "checkpoints/celebahq_120000_ema.pt",
+      "compression_router_batch1_fast_path": false,
+      "cuda_graph_captured_routes": [
+        8,
+        16,
+        32
+      ],
+      "cuda_graph_encoder_branches": 15,
+      "cuda_graph_encoder_depth_routes": false,
+      "cuda_graph_encoder_depth_stages": [],
+      "cuda_graph_encoder_segments": 5,
+      "cudnn_benchmark": true,
+      "device": "cuda",
+      "encoder_depth_batch1_fast_path": false,
+      "fused_groupnorm_gelu": false,
+      "gpu_name": "NVIDIA RTX A6000",
+      "input_shape": [
+        1,
+        4,
+        32,
+        32
+      ],
+      "iters": 100,
+      "max_ms": 15.79520034790039,
+      "mean_ms": 15.358873291015625,
+      "median_ms": 15.339520454406738,
+      "memory_after_timed_loop": {
+        "cuda_allocated_mb": 515.05908203125,
+        "cuda_forward_extra_peak_allocated_mb": 0.0,
+        "cuda_forward_extra_peak_reserved_mb": 0.0,
+        "cuda_max_allocated_mb": 515.05908203125,
+        "cuda_max_reserved_mb": 626.0,
+        "cuda_reserved_mb": 626.0
+      },
+      "memory_before_timed_loop": {
+        "cuda_allocated_mb": 515.05908203125,
+        "cuda_max_allocated_mb": 515.05908203125,
+        "cuda_max_reserved_mb": 626.0,
+        "cuda_reserved_mb": 626.0
+      },
+      "min_ms": 15.3057279586792,
+      "mode": "forward",
+      "model": "hierarchy_hybrid_local_v2",
+      "model_memory_after_load": {
+        "cuda_allocated_mb": 496.1044921875,
+        "cuda_max_allocated_mb": 496.1044921875,
+        "cuda_max_reserved_mb": 524.0,
+        "cuda_reserved_mb": 524.0
+      },
+      "num_steps": null,
+      "p90_ms": 15.422771549224855,
+      "p95_ms": 15.476019048690796,
+      "param_bytes": 516071004,
+      "param_mb": 492.1636619567871,
+      "params": 129017751,
+      "per_sample_mean_ms": 15.358873291015625,
+      "runtime_stats_enabled": false,
+      "sample_mode": null,
+      "seed": 0,
+      "throughput_samples_per_sec": 65.10894263220227,
+      "torch": "2.4.1+cu124",
+      "warmup": 30,
+      "weights": "ema"
+    }
+  },
+  "not_performed": [
+    "fresh_environment_install_and_extension_rebuild",
+    "full_training_from_initialization",
+    "exact_historical_rng_replay"
+  ],
+  "source_sha256": {
+    "datasets/__init__.py": "ff80dea0b5437ba905656774db959d4f12b68b51a8a4b8f3e327d91d4a3c37ab",
+    "datasets/clip.py": "613d082cbf71b4aed2a2dcf6a7d04394c5b52f7606effe9b030e2c7dcc51b9ed",
+    "datasets/wds_dataloader.py": "0f73cb28c881ae7be5239d65f79e3ec5db47a2e1f94d8c38c619301dc440d694",
+    "dis_causal_conv1d/causal_conv1d/__init__.py": "d34110b725cfef728ef7ebac38b143434d7863a66125b0543a18c5f0c818e615",
+    "dis_causal_conv1d/causal_conv1d/causal_conv1d_interface.py": "38066dac73e6fc2fed284630afc3b4400af3cb9ffb9d002a72a7eab4612d6d84",
+    "dis_causal_conv1d/setup.py": "1cfc9309c37c16aa493ec1012086f9f1a5db9f471b8ac56b692816b791a31939",
+    "dis_causal_conv1d/tests/test_causal_conv1d.py": "c65457697f118105e7a1bb26291db22f4f9db70a70e8218f1e3ef5b563539b6d",
+    "dis_mamba/__init__.py": "93b39ef12712e84b623818d6737c4dcc09cdafa7ef53af4df5097c017c26042d",
+    "dis_mamba/mamba_ssm/__init__.py": "c9a98f41310dc6d43279c0742dc70ea74bce3839e90c79886f0134c27e73daac",
+    "dis_mamba/mamba_ssm/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dis_mamba/mamba_ssm/models/mixer_seq_simple.py": "f0313cca3909da2b0449d317eda17a1f4388b20ceeaff7733e9a6890f986ce45",
+    "dis_mamba/mamba_ssm/modules/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dis_mamba/mamba_ssm/modules/mamba_simple.py": "29f95edea4bb3303159d91db9972f8bfadbb9560bba05f6ba292457918b1a9f7",
+    "dis_mamba/mamba_ssm/ops/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dis_mamba/mamba_ssm/ops/selective_scan_interface.py": "8c9ed4a19c2b655e3a5895548830491af17b9598af20464f50afc880c548c06d",
+    "dis_mamba/mamba_ssm/ops/triton/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dis_mamba/mamba_ssm/ops/triton/layernorm.py": "e03a0a5ef035fc90e9ffbb07fcb846de47da8b76ee80b4d88487069f6c077671",
+    "dis_mamba/mamba_ssm/ops/triton/selective_state_update.py": "b29627ec0290007174fe30fdcd8fe039cb1520bff104bd2c2ef57c49ae56b6f3",
+    "dis_mamba/mamba_ssm/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dis_mamba/mamba_ssm/utils/generation.py": "5edf89e663767112dbba45dfd846b1a8eaa2385104707b7d49a2d97b58d7dd43",
+    "dis_mamba/mamba_ssm/utils/hf.py": "aa6f3a349826612bf3b310d209ebe50546bf1b2be9bcee3d5959cabfa7d235f6",
+    "dis_mamba/setup.py": "30b9affb34a1dff4abbb4ba571db5bb4e1bd566d1282385c2fd80222e047e941",
+    "dis_mamba/test_mamba_module.py": "da9ec7a8876d75c757d96108fea332cd891bd3e2ed6028790ee9d9c9e655c639",
+    "dis_mamba/tests/ops/test_selective_scan.py": "6b693db1e18b59667d446aca470e411ad057594a18473734114f39f193592ad2",
+    "dis_mamba/tests/ops/triton/test_selective_state_update.py": "c6fd37acb43db825ed6d1deb9354685deb3e8d26fb14bc6a22af70ede8fe5d95",
+    "model_hierarchy_hybrid.py": "6a37a3cab40841d2f85a2d348d6e90e7ae7f1acc6bdaba37399524c705b6c574",
+    "model_hierarchy_only.py": "5d0bc872bc6237454b00a7a03e28b9a63a510329b57f55b5cb00ce009c027e51",
+    "model_zigma.py": "2ecaa81d7d2b9cac89f63d276f6c838ad54313f7b4cc2ec08d0872d2507abd4d",
+    "moh_cuda/__init__.py": "c5085ae69917705f56a53457ce3bee01dcffa3b6db285d324a18306b5e278071",
+    "moh_cuda/batch1_graphs.py": "617da4c836be80eb2251d80669a2973f35d0e201e2308d6674cb45a634608874",
+    "moh_cuda/bf16_inference.py": "5d9d442867f715415bd7039556a3912607249f39aa2c9191c13f25268d2257cb",
+    "moh_cuda/dynamic_decoder.py": "fbc81c3cddf0d5f8ef847d2b2c489104b0379efd4ec067254a00536330e810d9",
+    "moh_cuda/fused_groupnorm_gelu.py": "119cd01920ba3a55fa32c410a54bbe461912647df9c60f467dbd454fa09d0c3e",
+    "my_metrics.py": "473941eafd1429b9207cf08e9bf39fe32309bf6f6d09c829c614ddd9c262072c",
+    "scripts/benchmark_inference_latency.py": "e2c968436d7beb32cee4e19b4532547601bc0ddff497d463bceff852e29f475a",
+    "scripts/check_coco_shard.py": "c1bf1b4e133701ed0abe63da2590c22005c1a72d213902879a03beb5356b0814",
+    "scripts/cuda_opt/validate_bf16_inference.py": "4b7d76a587cb9e24caede48fc55b94bb63059864ccc8689b92a3468dee6591e5",
+    "scripts/evaluate_fid.py": "ed2900d41df23f2aff3a375e2eb0d95073f23936742264551e7d23c3f5a8f644",
+    "scripts/export_checkpoint.py": "120fb27b3b220492f34ffcd3465ba0aacb1887bd68d9ca275229d55872e407d0",
+    "scripts/prepare_coco.py": "3a4919a481cfbaaa69b746279e6d026872d0d4c42f393e25febe5c26669f9718",
+    "scripts/reproduce_celebahq.py": "c511a3074e4b6f94cd020c5eb12c3ba04d559ec086b31a05baf3ad342940dc3c",
+    "scripts/reproduce_coco.py": "42a26a3014bb122991cb3cfb996571536c808de43161e7cf596eb710e541bf37",
+    "scripts/sample.py": "10a77e357302b548cfa15f209f17b9c0700e711f418275d0c71fca9b944955d8",
+    "scripts/train.py": "7fa8b0a5da2260e93eb4c1edf18a904120c953472096573a070e598ffa2453d1",
+    "tests/check_distributed_fid.py": "936de2ae98562470bac8053faa12c91d25991beaa05053f44e0a7a6815d36240",
+    "tests/check_models.py": "67ac20a6e1b83878ea7ad8b3e1f5b50d5772e2b61f07141e3686aff7123b60c3",
+    "tests/check_release.py": "ac314cbf605740337dbdc71389d2c6785620a2a2aad21f108a22788bb69dd315",
+    "train_acc.py": "c628fbe92015cb34f9dd768011176f4e7e0363ad88ce90704a5b421dea3fffc1",
+    "transport/__init__.py": "4e86588391c039c3fb478e746037d4cbe29846c4911d2aee8f0121039a66bfc1",
+    "transport/integrators.py": "3eb717d9e6a202bfbc0638a1760ce8cb29b46b25fe0ff97ff25af1ba44230e30",
+    "transport/path.py": "656f47b4e41ab4ad78f688521deea92ca1b1bf98298192c81c0879f990450f23",
+    "transport/transport.py": "a840e28f19a8f30efbd823b14398ff26a6ec9e97c48d84a62704efc9cf5528bc",
+    "transport/utils.py": "0c2682c0bbf4f56b99abd56627e0b5704ff910a5df56b37b49a9cfeb9aeb21e0",
+    "utils/__init__.py": "c6d055286b593f0ae22ea3dd2db9ad8146b71300b50c4929106dfd93afb9c1db",
+    "utils/checkpoint_utils.py": "64c6b8d44bcc20735e3c004174d9a2b75e9cb205275d1fa5b30cdcd8f19c3366",
+    "utils/inference_utils.py": "e7ac00ef19f963176a7e184be2a4221a70a73ef291cbfdbfaa3d4d526944eb08",
+    "utils/train_utils.py": "f63b1f54b6c3bdd30259fb355be3486f6a47391da7cec27d38372fc4e7ecb4f7",
+    "utils/train_utils_args.py": "482124d08467489e8aee69c2b3eefa32fe70b8fb5b6799836aa0037ec15eb45c",
+    "utils/utils_gilbert.py": "e9bdb2ce3cf72d5f100f733db82cb7ce20ae2a63b47a155984b930366c418be8",
+    "utils/utils_zigzag.py": "d75269f2e6cb5b1f5b0d1bd0501e079f481dc33a3a7203818232e47c30080d7d",
+    "wandb_utils.py": "1a26db357d8db789a52f5a6f478230b732e03ae6570f9a0c7631d515ba0abe25"
+  },
+  "configuration_sha256": {
+    "config/celebahq.yaml": "1c4ec7a1a5766b4c5babc057ff3f2c57ed776309f42538fd7c672d6a269b80df",
+    "config/coco.yaml": "85513f1db97f2af7b5c0d20c334284d6fc4c3aa6df7b78b6d994544df6579419",
+    "config/default.yaml": "db274f55b5050851a1ab418aa880af79fb654afc3beba6334c72015b93650e3e"
+  }
+}

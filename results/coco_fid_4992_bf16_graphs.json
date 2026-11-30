@@ -1,0 +1,73 @@
+{
+  "checkpoint": "coco_90000_ema.pt",
+  "checkpoint_sha256": "27639fa796cc15c9157793670f84875ffd1e1ef4cf8c5fdec8879b1b8b20aabb",
+  "amp": "bf16",
+  "allow_tf32": true,
+  "world_size": 4,
+  "path": "bf16-graphs",
+  "caption_choice_batch_size": 4,
+  "batch_per_gpu": 1,
+  "seed": 0,
+  "torch": "2.4.1+cu124",
+  "gpu": "NVIDIA RTX A6000",
+  "caption_source": "stored training-shard CLIP features",
+  "real_selection": "deterministic prefix of sorted train shards",
+  "noise": "per-image CPU generator seeded with seed + global index",
+  "fid_balanced": 25.02178382873535,
+  "balanced_counts": {
+    "real": 4992,
+    "fake": 4992
+  },
+  "fid_more_real": 20.665281295776367,
+  "more_real_counts": {
+    "real": 19968,
+    "fake": 4992
+  },
+  "fid_legacy_duplicate_fake": 20.663801193237305,
+  "legacy_effective_counts": {
+    "real": 19968,
+    "fake": 19968
+  },
+  "historical_fid": 20.004629135131836,
+  "historical_rng_state_available": false,
+  "elapsed_seconds": 3370.255147662945,
+  "validation_date": "2026-11-30",
+  "verified_moment_counts": {
+    "first_real": 4992,
+    "all_real": 19968,
+    "fake": 4992
+  },
+  "fid_stats_sha256": "efadc98992719282f5c21eb726cbfe3438888e6ea7ef13e4e502acc3ee2faad1",
+  "input_records_sha256": {
+    "inputs_rank0.json": "1b188ad6e34ec41f6ac6b8c9a82370a9b0369589c930da65d67e49525f851550",
+    "inputs_rank1.json": "f020c2fc7405a7fd3f432fd5590e87b5af1e0aad6cfbae6c17862cecce4114da",
+    "inputs_rank2.json": "110fdc9e031bbe489c5b072efc8fd7d29534d1873ac48287e04373ae13234f58",
+    "inputs_rank3.json": "f342452400da458f96d13ccb6636cf4d3cb23ab66c57c183a91b864a4f67b88c"
+  },
+  "unique_generated_pngs_verified": 4992,
+  "unique_generated_png_content_hashes_verified": 4992,
+  "generated_png_hash_manifest_sha256": "b5b32671cb5c002e1350ec4313fe9ed8bcd60fb775ed8c7437fa4b8565480e09",
+  "inputs_equal_prior_fp32": true,
+  "scope": "Fixed-seed reevaluation; historical training RNG and exact image list unavailable",
+  "timing_scope": "Evaluation jobs overlapped on GPUs 0-3; elapsed time is not a latency benchmark",
+  "solver": {
+    "method": "dopri5",
+    "atol": 1e-06,
+    "rtol": 0.001,
+    "output_times": 250
+  },
+  "data_manifest_sha256": "361036ad70e140bef22aa111af12117294475d9dd08c694bf4b740841e7548c5",
+  "vae": {
+    "repo_id": "runwayml/stable-diffusion-v1-5",
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "subfolder": "vae",
+    "dtype": "torch.float32"
+  },
+  "launched_source_sha256": {
+    "scripts/reproduce_coco.py": "93e88028b0066af86a738ff10a9daa4809582c02e2d779fbe00d92bc02da534d",
+    "moh_cuda/coco_bf16_inference.py": "9c44324b9fb8b092160e0c9a062cc48f573427cb906ae5030a378f20a852ccd0",
+    "model_hierarchy_hybrid.py": "6a37a3cab40841d2f85a2d348d6e90e7ae7f1acc6bdaba37399524c705b6c574",
+    "utils/inference_utils.py": "e7ac00ef19f963176a7e184be2a4221a70a73ef291cbfdbfaa3d4d526944eb08"
+  },
+  "post_launch_script_change": "CLI validation now rejects nonpositive caption-choice grouping; evaluation operations/defaults unchanged"
+}

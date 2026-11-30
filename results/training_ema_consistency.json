@@ -1,0 +1,23 @@
+{
+  "pre_ddp": {
+    "distinct_rank_initializations": 4,
+    "hashes": [
+      "ea25dd043c9e14ce60210b4733724da540302905d8bba8e600f6996e81370c4f",
+      "4fa6fde823f509c0dd185ee11650ff20e20f0c55847de65ef58a316742caf8a8",
+      "e7aa04d6464f85c33c7e2456d04ea46d622edd14aa302c35b8207ba45d304969",
+      "9ed4069b9f32551e8fba9cbeb9adee9efa7f0dc90166578108d65607b37f40d0"
+    ]
+  },
+  "updates": [
+    {
+      "step": 1,
+      "all_rank_ema_states_equal": true,
+      "sha256": "74cc776adb41810336ec23049ab242863bbab4575b4761cf15298f44e0186a42"
+    },
+    {
+      "step": 2,
+      "all_rank_ema_states_equal": true,
+      "sha256": "8c4e4b98c6852ac2302dfab4584d44432d76b9316eb1ad49c1d4d05b6b8274e9"
+    }
+  ]
+}
