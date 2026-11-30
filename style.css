@@ -139,6 +139,9 @@ dd { margin: .3rem 0 0; color: var(--muted); }
 .bibtex { border: 1px solid #e5dbeb; border-radius: 13px; background: #f6f1fa; }
 .bibtex h2 { padding: .8rem 1.15rem; border-bottom: 1px solid #e4d9eb; font: inherit; font-weight: 700; letter-spacing: -.022em; }
 .bibtex p { padding: .8rem 1.15rem 1rem; color: var(--muted); font-size: .875rem; }
+.bibtex pre { margin: 0 1.15rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); white-space: pre-wrap; overflow-wrap: anywhere; }
+.bibtex code { font: .875rem/1.55 ui-monospace, monospace; }
+.bibtex a { color: var(--deep); text-underline-offset: .18em; }
 
 @media (max-width: 780px) {
   .wrap { width: min(var(--wrap), calc(100% - 2rem)); }
