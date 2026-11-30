@@ -1,19 +1,27 @@
 # Mixture-of-Hierarchical Experts (MoH)
 
-**Mixture-of-Hierarchical Experts: Optimized Mamba Architecture for Vision Diffusion**  
-Yejun Jung, Dongyun Kim, Jinsun Park · NeurIPS 2026
+Official PyTorch implementation of **Mixture-of-Hierarchical Experts: Optimized
+Mamba Architecture for Vision Diffusion** (**NeurIPS 2026**).
 
-[Paper](https://github.com/yejun2/Mixture-of-Hierarchical-Experts/blob/main/paper.pdf)
+[Yejun Jung](https://yejun2.github.io/) ·
+[Dongyun Kim](https://pnu-viplab.github.io/team/member/?id=dongyun_kim_2026) ·
+[Jinsun Park](https://pnu-viplab.github.io/team/)  
+Pusan National University
 
-## Overview
+[Project Page](https://yejun2.github.io/Mixture-of-Hierarchical-Experts/) |
+[Paper](https://yejun2.github.io/Mixture-of-Hierarchical-Experts/assets/moh-paper.pdf) |
+[Poster](https://yejun2.github.io/Mixture-of-Hierarchical-Experts/assets/moh-neurips-2026-poster.pdf) |
+[Checkpoints](https://github.com/yejun2/Mixture-of-Hierarchical-Experts/releases/tag/v1.0.0)
 
-MoH is a Mamba-based vision diffusion architecture with hierarchical experts
-and timestep-aware routing. This repository supports unconditional CelebA-HQ
-and text-conditioned MS-COCO generation at 256×256 resolution.
+MoH adapts Mamba-based diffusion to the changing spatial requirements of
+denoising, from global structure to local details. It combines hierarchical
+experts at 32×32, 16×16 and 8×8 latent resolutions with an Integrated Routing
+Controller that coordinates active stages, spatial mixing/compression and
+network depth at each denoising timestep.
 
 ## Performance and Weights
 
-FID ↓ at 256×256, as reported in the paper.
+FID ↓ for 256×256 generation, as reported in the paper.
 
 | Dataset | ZigMa | MoH-Base (ours) | Weights |
 | --- | ---: | ---: | --- |
@@ -22,7 +30,7 @@ FID ↓ at 256×256, as reported in the paper.
 
 The authors also confirmed COCO FID **20.00** on an NVIDIA A100.
 
-## Environment Setup
+## Installation
 
 Linux, Python 3.11, CUDA 12.4, PyTorch 2.4.1 and Triton 3.0.0.
 
@@ -36,7 +44,7 @@ CAUSAL_CONV1D_FORCE_BUILD=TRUE python -m pip install --no-build-isolation -e ./d
 MAMBA_FORCE_BUILD=TRUE python -m pip install --no-build-isolation -e ./dis_mamba
 ```
 
-Download both EMA checkpoints into `checkpoints/` and verify them:
+Download checkpoints into `checkpoints/`:
 
 ```bash
 mkdir -p checkpoints
@@ -44,38 +52,30 @@ curl -fL --retry 3 -o checkpoints/moh_celebahq_ema.pt \
   https://github.com/yejun2/Mixture-of-Hierarchical-Experts/releases/download/v1.0.0/moh_celebahq_ema.pt
 curl -fL --retry 3 -o checkpoints/moh_coco_ema.pt \
   https://github.com/yejun2/Mixture-of-Hierarchical-Experts/releases/download/v1.0.0/moh_coco_ema.pt
-python tests/check_release.py --check-weights
-python tests/check_models.py
 ```
 
-Auxiliary VAE/CLIP models and offline setup: [installation](docs/INSTALLATION.md)
-and [inference](docs/INFERENCE.md). Dependency notices: [SECURITY.md](SECURITY.md).
+Setup notes: [installation](docs/INSTALLATION.md) · [security](SECURITY.md).
 
 ## Training
 
-Prepare CelebA-HQ or COCO latent WebDataset shards following [the data guide](docs/DATA.md).
-For COCO 2014 images and caption annotations:
+Run from the repository root and replace `--data-root` with your local path:
 
 ```bash
-python scripts/prepare_coco.py --raw-dir /path/to/coco2014 \
-  --output-dir data/coco --seed 0
-```
-
-Train on four GPUs, replacing the shard paths:
-
-```bash
+# CelebA-HQ
 CUDA_VISIBLE_DEVICES=0,1,2,3 python scripts/train.py \
   --config celebahq --data-root /path/to/celebahq-shards --gpus 4
+
+# COCO
 CUDA_VISIBLE_DEVICES=0,1,2,3 python scripts/train.py \
   --config coco --data-root /path/to/coco-shards --gpus 4
 ```
 
-Training uses BF16 by default; W&B is disabled. Dataset/model settings are in
+Training uses BF16 by default; W&B is disabled. Model/training settings are in
 `config/celebahq.yaml` and `config/coco.yaml`.
 
 ## Evaluation
 
-Generate images with the downloaded checkpoints:
+### Image generation
 
 ```bash
 python scripts/sample.py --dataset celebahq --num-images 4 \
@@ -84,26 +84,44 @@ python scripts/sample.py --dataset coco --num-images 4 --batch-size 4 \
   --prompt "A red bus driving along a city street." --output-dir samples/coco
 ```
 
-Run FP32 FID evaluation on four GPUs:
+### Standard evaluation (FP32)
 
 ```bash
 # CelebA-HQ
 CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
   scripts/reproduce_celebahq.py --data-root /path/to/celebahq-shards \
   --amp fp32 --path baseline --batch-size 4 --seed 0 --allow-tf32 \
-  --samples 4992 --real-samples 19968 --output-dir outputs/celebahq_fid
+  --samples 4992 --real-samples 19968 --output-dir outputs/celebahq_fid_fp32
 
 # COCO
 CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
   scripts/reproduce_coco.py --data-root /path/to/coco-shards \
   --amp fp32 --path baseline --batch-size 4 --seed 0 --allow-tf32 \
-  --samples 4992 --real-samples 19968 --output-dir outputs/coco_fid
+  --samples 4992 --real-samples 19968 --output-dir outputs/coco_fid_fp32
 ```
 
-Scores are saved in each output directory's `results.json`.
-For accelerated BF16, use `--amp bf16 --path bf16-graphs --batch-size 1`;
-COCO FID additionally uses `--caption-choice-batch-size 4`.
-See [inference options](docs/INFERENCE.md) and [evaluation protocol](docs/REPRODUCIBILITY.md).
+### Accelerated evaluation (BF16 CUDA graphs)
+
+Use a BF16-capable GPU and batch size one. For COCO,
+`--caption-choice-batch-size 4` keeps caption selection aligned with the FP32 recipe.
+
+```bash
+# CelebA-HQ
+CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
+  scripts/reproduce_celebahq.py --data-root /path/to/celebahq-shards \
+  --amp bf16 --path bf16-graphs --batch-size 1 --seed 0 --allow-tf32 \
+  --samples 4992 --real-samples 19968 --output-dir outputs/celebahq_fid_bf16_graphs
+
+# COCO
+CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
+  scripts/reproduce_coco.py --data-root /path/to/coco-shards \
+  --amp bf16 --path bf16-graphs --batch-size 1 --caption-choice-batch-size 4 \
+  --seed 0 --allow-tf32 --samples 4992 --real-samples 19968 \
+  --output-dir outputs/coco_fid_bf16_graphs
+```
+
+Each evaluation saves images and `results.json` in its output directory.
+More options: [inference](docs/INFERENCE.md) · [evaluation protocol](docs/REPRODUCIBILITY.md).
 
 ## Citation
 
