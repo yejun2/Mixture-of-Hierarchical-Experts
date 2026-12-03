@@ -11,6 +11,7 @@ Pusan National University
 [Project Page](https://yejun2.github.io/Mixture-of-Hierarchical-Experts/) |
 [Paper](https://yejun2.github.io/Mixture-of-Hierarchical-Experts/assets/moh-paper.pdf) |
 [arXiv](https://arxiv.org/abs/2612.01271) |
+[Hugging Face](https://huggingface.co/yejuni/Mixture-of-Hierarchical-Experts) |
 [Poster](https://yejun2.github.io/Mixture-of-Hierarchical-Experts/assets/moh-neurips-2026-poster.pdf) |
 [Checkpoints](https://github.com/yejun2/Mixture-of-Hierarchical-Experts/releases/tag/v1.0.0)
 
